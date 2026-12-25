@@ -1,0 +1,21 @@
+services:
+  database:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: watchman
+      POSTGRES_DB: watchman
+      # no password, because data is public and only this laptop can open it
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      # first number is door on laptop. 5433 belongs to other project, so i use 5434
+      - "127.0.0.1:5434:5432"
+    volumes:
+      # rows stay here when database stops
+      - database_files:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "watchman", "-d", "watchman"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  database_files:

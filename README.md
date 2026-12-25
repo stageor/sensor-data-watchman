@@ -1,0 +1,51 @@
+# Sensor Data Watchman
+
+Phones that collect sensor data for a health study go silent, send the same rows twice, or write the wrong time. If nobody notices, a model learns from wrong data. This project loads the data day by day, checks it, and stops the bad rows before anybody uses them.
+
+**This project is still being built.** Loading works. The checks come next.
+
+## The data
+
+The data is real. In the StudentLife study, students of Dartmouth College carried a phone for 10 weeks in 2013. This project uses four of the sensors:
+
+| Sensor | What it says | Rows |
+|---|---|---|
+| activity | is the person still, walking or running | 22,842,191 |
+| phonelock | when the phone was locked | 9,275 |
+| phonecharge | when the phone was charging | 3,318 |
+| dark | when the phone was in a dark place | 7,269 |
+
+Location and health answers are not used. The data itself is not in this repository, only the code that reads it.
+
+It already has real problems inside. On 4 April 2013, the phone of person 45 sent nothing for two hours and then 4,765 rows in one hour. A normal hour has about 345.
+
+## How it works so far
+
+1. `get_data.py` checks that the download is complete and takes out the four sensors.
+2. `make_day_files.py` makes one folder for each day, because real data also comes day by day.
+3. `load_day.py` puts one day into PostgreSQL. Running it again does not make copies, and if something goes wrong, nothing is saved.
+4. `load_all_days.py` does this for all 67 days and counts the rows again at the end.
+
+What broke while I was building it, and how I fixed it, is in [notes.md](notes.md).
+
+## Run it
+
+You need [Docker](https://www.docker.com/products/docker-desktop/) and Python 3.14.
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+curl -L --fail --create-dirs -o data/dataset_rds.zip "https://zenodo.org/records/3529253/files/dataset_rds.zip?download=1"
+docker compose up -d --wait
+python get_data.py
+python make_day_files.py
+python load_all_days.py
+```
+
+The download is 230 MB. The day files and the database need about 2 GB more.
+
+## Where the data is from
+
+- Data file: "studentlife data in RData format", [zenodo.org/records/3529253](https://zenodo.org/records/3529253), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I took out four sensors, gave the columns new names and cut the rows into days.
+- Study: Wang et al., "StudentLife: Assessing Mental Health, Academic Performance and Behavioral Trends of College Students using Smartphones", UbiComp 2014, [studentlife.cs.dartmouth.edu](https://studentlife.cs.dartmouth.edu/)
