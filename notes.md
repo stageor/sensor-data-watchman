@@ -23,3 +23,11 @@
 - how i fixed it: before loading, old rows of that day go out. all in one go, so database is never half full
 - i checked it: loaded 4 april two times, still 396,968 rows
 - broken file saves nothing. i put word in place of number, load stopped and database had 0 rows of that day
+
+## 4. i can not test with broken data
+
+- plan was: hide 200 mistakes in data, then count how many my checks find
+- problem: real data is already broken. if check finds something, i can not say if it is my mistake or old one
+- how i fixed it: i hide mistakes only in clean days. clean means all 24 hours are there, each hour has 250 to 360 rows, and phone never wrote two rows in same second. 1,138 of 2,866 days are clean
+- days until 26 april are for practice. days after that are for final exam, i do not touch them now
+- answers/practice.csv says where each of 200 mistakes is

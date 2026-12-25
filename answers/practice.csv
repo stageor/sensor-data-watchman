@@ -1,0 +1,201 @@
+mistake,kind,sensor,person,file_day,first_time,last_time,number_of_rows,remark
+1,wrong_clock,activity,17,2013-03-27,12,3191,324,clock started again in 1970
+2,impossible_value,activity,22,2013-03-27,1364380652,1364382149,162,activity is 99
+3,impossible_value,activity,57,2013-03-27,1364370064,1364370841,93,activity is 7
+4,copy,activity,4,2013-03-28,1364493485,1364494742,137,rows came two times
+5,hole,activity,7,2013-03-28,1364461172,1364465309,417,rows are gone
+6,late,activity,17,2013-03-31,1364506013,1364509673,366,rows belong to 2013-03-28
+7,late,activity,4,2013-04-01,1364562136,1364567475,493,rows belong to 2013-03-29
+8,unknown_person,activity,60,2013-03-29,1364597216,1364600604,320,rows belong to person 5
+9,hole,activity,7,2013-03-29,1364573265,1364590130,1607,rows are gone
+10,wrong_clock,activity,8,2013-03-29,1396124476,1396126447,204,clock is one year ahead
+11,hole,activity,17,2013-03-29,1364538673,1364554559,1546,rows are gone
+12,backwards,phonelock,27,2013-03-29,1364581817,1364581817,1,end is before start
+13,hole,activity,41,2013-03-29,1364544298,1364555339,1067,rows are gone
+14,wrong_clock,activity,58,2013-03-29,1396101054,1396102031,94,clock is one year ahead
+15,wrong_clock,activity,1,2013-03-30,1396166865,1396167640,92,clock is one year ahead
+16,backwards,phonelock,4,2013-03-30,1364646201,1364646201,1,end is before start
+17,backwards,phonelock,8,2013-03-30,1364660577,1364660577,1,end is before start
+18,second_app,activity,9,2013-03-30,1364640880,1364649581,838,app ran two times
+19,late,activity,53,2013-04-02,1364670780,1364678523,693,rows belong to 2013-03-30
+20,hole,activity,54,2013-03-30,1364667345,1364682272,1297,rows are gone
+21,copy,activity,3,2013-03-31,1364719397,1364722577,324,rows came two times
+22,late,activity,5,2013-04-02,1364721599,1364729546,775,rows belong to 2013-03-31
+23,wrong_clock,activity,54,2013-03-31,1396309936,1396310949,112,clock is one year ahead
+24,backwards,phonelock,10,2013-04-01,1364837719,1364837719,1,end is before start
+25,late,activity,18,2013-04-02,1364812294,1364820043,765,rows belong to 2013-04-01
+26,second_app,activity,30,2013-04-01,1364821752,1364831847,950,app ran two times
+27,backwards,phonelock,32,2013-04-01,1364850816,1364850816,1,end is before start
+28,hole,activity,51,2013-04-01,1364827262,1364842682,1457,rows are gone
+29,impossible_value,activity,8,2013-04-02,1364933666,1364933723,23,activity is 99
+30,late,activity,12,2013-04-04,1364925523,1364935179,901,rows belong to 2013-04-02
+31,wrong_clock,activity,20,2013-04-02,1367543795,1367546254,251,clock is one month ahead
+32,backwards,phonelock,22,2013-04-02,1364959003,1364959003,1,end is before start
+33,backwards,phonelock,25,2013-04-02,1364938313,1364938313,1,end is before start
+34,wrong_clock,activity,58,2013-04-02,1396450512,1396452969,240,clock is one year ahead
+35,backwards,phonelock,59,2013-04-02,1364932343,1364932343,1,end is before start
+36,late,activity,8,2013-04-04,1365040491,1365044150,284,rows belong to 2013-04-03
+37,unknown_person,activity,6,2013-04-03,1364961911,1364965270,325,rows belong to person 10
+38,copy,activity,22,2013-04-03,1364992267,1364995446,305,rows came two times
+39,second_app,activity,31,2013-04-03,1364984465,1364991485,687,app ran two times
+40,hole,activity,35,2013-04-03,1365021964,1365033494,1095,rows are gone
+41,hole,activity,44,2013-04-03,1364986954,1364993451,614,rows are gone
+42,impossible_value,activity,53,2013-04-03,1365031098,1365032807,174,activity is 4
+43,unknown_person,activity,88,2013-04-03,1365027349,1365027886,64,rows belong to person 57
+44,unknown_person,activity,60,2013-04-04,1365122277,1365123056,94,rows belong to person 32
+45,second_app,activity,36,2013-04-04,1365068056,1365076515,833,app ran two times
+46,copy,activity,39,2013-04-04,1365109292,1365110019,73,rows came two times
+47,copy,activity,49,2013-04-04,1365059763,1365062929,310,rows came two times
+48,second_app,activity,1,2013-04-05,1365141115,1365149333,811,app ran two times
+49,wrong_clock,activity,4,2013-04-05,1396717573,1396718077,55,clock is one year ahead
+50,second_app,activity,13,2013-04-05,1365200791,1365205890,484,app ran two times
+51,impossible_value,activity,15,2013-04-05,1365199913,1365200171,31,activity is -1
+52,hole,activity,20,2013-04-05,1365178917,1365196701,1722,rows are gone
+53,backwards,phonelock,22,2013-04-05,1365190295,1365190295,1,end is before start
+54,late,activity,31,2013-04-08,1365179591,1365185392,508,rows belong to 2013-04-05
+55,unknown_person,activity,6,2013-04-05,1365152012,1365155167,316,rows belong to person 36
+56,backwards,phonelock,42,2013-04-05,1365247285,1365247285,1,end is before start
+57,unknown_person,activity,6,2013-04-06,1365225302,1365227995,271,rows belong to person 14
+58,second_app,activity,27,2013-04-06,1365265897,1365275074,903,app ran two times
+59,unknown_person,activity,11,2013-04-06,1365229101,1365230324,125,rows belong to person 34
+60,impossible_value,activity,44,2013-04-06,1365249754,1365250766,114,activity is 99
+61,second_app,activity,50,2013-04-06,1365235161,1365240976,579,app ran two times
+62,copy,activity,3,2013-04-07,1365312947,1365316093,312,rows came two times
+63,wrong_clock,activity,16,2013-04-07,122,2098,208,clock started again in 1970
+64,late,activity,18,2013-04-10,1365414850,1365423546,846,rows belong to 2013-04-08
+65,hole,activity,36,2013-04-08,1365455635,1365466725,1053,rows are gone
+66,backwards,phonelock,45,2013-04-08,1365482763,1365482763,1,end is before start
+67,backwards,phonelock,2,2013-04-09,1365484830,1365484830,1,end is before start
+68,unknown_person,activity,11,2013-04-09,1365535328,1365537965,252,rows belong to person 5
+69,copy,activity,10,2013-04-09,1365544097,1365546746,238,rows came two times
+70,unknown_person,activity,88,2013-04-09,1365483165,1365484695,170,rows belong to person 13
+71,copy,activity,14,2013-04-09,1365532681,1365534658,208,rows came two times
+72,wrong_clock,activity,19,2013-04-09,1368095695,1368097913,230,clock is one month ahead
+73,copy,activity,23,2013-04-09,1365513812,1365514055,25,rows came two times
+74,unknown_person,activity,88,2013-04-09,1365528659,1365530602,192,rows belong to person 44
+75,second_app,activity,57,2013-04-09,1365527474,1365534972,724,app ran two times
+76,hole,activity,10,2013-04-10,1365619182,1365631717,1199,rows are gone
+77,copy,activity,15,2013-04-10,1365566878,1365567891,110,rows came two times
+78,wrong_clock,activity,22,2013-04-10,1368192448,1368193683,125,clock is one month ahead
+79,late,activity,30,2013-04-13,1365626710,1365631329,458,rows belong to 2013-04-10
+80,hole,activity,35,2013-04-10,1365587252,1365593762,638,rows are gone
+81,impossible_value,activity,39,2013-04-10,1365569313,1365569836,64,activity is 4
+82,wrong_clock,activity,1,2013-04-11,1397241720,1397244392,244,clock is one year ahead
+83,late,activity,2,2013-04-12,1365656459,1365661260,450,rows belong to 2013-04-11
+84,late,activity,12,2013-04-12,1365732582,1365736938,432,rows belong to 2013-04-11
+85,impossible_value,activity,41,2013-04-11,1365717121,1365718140,107,activity is 4
+86,wrong_clock,activity,43,2013-04-11,1368247840,1368248376,69,clock is one month ahead
+87,late,activity,49,2013-04-13,1365694637,1365701418,619,rows belong to 2013-04-11
+88,impossible_value,activity,50,2013-04-11,1365659584,1365659857,37,activity is 4
+89,second_app,activity,57,2013-04-11,1365657930,1365664462,651,app ran two times
+90,second_app,activity,1,2013-04-12,1365803875,1365810415,639,app ran two times
+91,second_app,activity,4,2013-04-12,1365767894,1365771504,334,app ran two times
+92,hole,activity,8,2013-04-12,1365751556,1365758776,697,rows are gone
+93,impossible_value,activity,16,2013-04-12,1365801452,1365802421,94,activity is 4
+94,unknown_person,activity,6,2013-04-12,1365782845,1365784038,103,rows belong to person 19
+95,impossible_value,activity,30,2013-04-12,1365755622,1365756397,92,activity is -1
+96,wrong_clock,activity,34,2013-04-12,1368369432,1368372612,325,clock is one month ahead
+97,wrong_clock,activity,45,2013-04-12,1368392300,1368395718,347,clock is one month ahead
+98,impossible_value,activity,51,2013-04-12,1365771965,1365773163,116,activity is 7
+99,unknown_person,activity,60,2013-04-12,1365783509,1365784025,61,rows belong to person 56
+100,backwards,phonelock,10,2013-04-13,1365882111,1365882111,1,end is before start
+101,late,activity,17,2013-04-16,1365833061,1365837199,417,rows belong to 2013-04-13
+102,wrong_clock,activity,30,2013-04-13,1397373481,1397375460,197,clock is one year ahead
+103,late,activity,50,2013-04-14,1365826159,1365834377,811,rows belong to 2013-04-13
+104,backwards,phonelock,51,2013-04-13,1365865814,1365865814,1,end is before start
+105,unknown_person,activity,6,2013-04-14,1365924034,1365926971,301,rows belong to person 2
+106,wrong_clock,activity,3,2013-04-14,1,1198,109,clock started again in 1970
+107,second_app,activity,10,2013-04-14,1365919073,1365926275,697,app ran two times
+108,late,activity,13,2013-04-16,1365978830,1365983688,484,rows belong to 2013-04-14
+109,backwards,phonelock,36,2013-04-14,1365957456,1365957456,1,end is before start
+110,late,activity,42,2013-04-16,1365974506,1365984876,978,rows belong to 2013-04-14
+111,unknown_person,activity,6,2013-04-14,1365958078,1365960475,229,rows belong to person 49
+112,wrong_clock,activity,5,2013-04-15,1397574469,1397576208,183,clock is one year ahead
+113,hole,activity,16,2013-04-15,1366050132,1366063346,1273,rows are gone
+114,second_app,activity,18,2013-04-15,1366036862,1366040955,384,app ran two times
+115,unknown_person,activity,6,2013-04-15,1366052639,1366053657,116,rows belong to person 23
+116,copy,activity,25,2013-04-15,1366049666,1366051637,200,rows came two times
+117,backwards,phonelock,31,2013-04-15,1366037336,1366037336,1,end is before start
+118,impossible_value,activity,46,2013-04-15,1366051197,1366052426,116,activity is 4
+119,wrong_clock,activity,50,2013-04-15,1397584975,1397588338,319,clock is one year ahead
+120,second_app,activity,2,2013-04-16,1366108910,1366115194,618,app ran two times
+121,late,activity,16,2013-04-18,1366139214,1366145509,558,rows belong to 2013-04-16
+122,hole,activity,17,2013-04-16,1366143094,1366150114,684,rows are gone
+123,hole,activity,27,2013-04-16,1366147956,1366163334,1433,rows are gone
+124,second_app,activity,36,2013-04-16,1366120194,1366126258,580,app ran two times
+125,hole,activity,42,2013-04-16,1366107050,1366123181,1559,rows are gone
+126,copy,activity,50,2013-04-16,1366164267,1366166245,209,rows came two times
+127,backwards,phonelock,3,2013-04-17,1366202860,1366202860,1,end is before start
+128,backwards,phonelock,8,2013-04-17,1366224613,1366224613,1,end is before start
+129,second_app,activity,10,2013-04-17,1366191429,1366195270,372,app ran two times
+130,late,activity,13,2013-04-19,1366174340,1366178958,441,rows belong to 2013-04-17
+131,late,activity,19,2013-04-19,1366184050,1366188182,415,rows belong to 2013-04-17
+132,wrong_clock,activity,35,2013-04-17,1397785992,1397787249,139,clock is one year ahead
+133,backwards,phonelock,36,2013-04-17,1366203619,1366203619,1,end is before start
+134,hole,activity,56,2013-04-17,1366177674,1366194535,1644,rows are gone
+135,second_app,activity,57,2013-04-17,1366232431,1366239209,657,app ran two times
+136,hole,activity,9,2013-04-18,1366301464,1366318568,1601,rows are gone
+137,impossible_value,activity,18,2013-04-18,1366257937,1366258715,93,activity is -1
+138,backwards,phonelock,24,2013-04-18,1366295081,1366295081,1,end is before start
+139,hole,activity,30,2013-04-18,1366271519,1366280936,928,rows are gone
+140,impossible_value,activity,31,2013-04-18,1366332258,1366333035,92,activity is 7
+141,hole,activity,1,2013-04-19,1366403141,1366408240,481,rows are gone
+142,backwards,phonelock,8,2013-04-19,1366377300,1366377300,1,end is before start
+143,unknown_person,activity,11,2013-04-19,1366371624,1366374562,302,rows belong to person 31
+144,impossible_value,activity,39,2013-04-19,1366350531,1366352017,158,activity is 4
+145,backwards,phonelock,54,2013-04-19,1366378682,1366378682,1,end is before start
+146,copy,activity,12,2013-04-20,1366431928,1366434348,239,rows came two times
+147,copy,activity,13,2013-04-20,1366460538,1366461254,69,rows came two times
+148,second_app,activity,27,2013-04-20,1366457903,1366463489,559,app ran two times
+149,hole,activity,31,2013-04-20,1366504135,1366510912,637,rows are gone
+150,copy,activity,32,2013-04-20,1366485400,1366487601,228,rows came two times
+151,copy,activity,35,2013-04-20,1366509700,1366511677,208,rows came two times
+152,late,activity,50,2013-04-21,1366500567,1366506382,569,rows belong to 2013-04-20
+153,late,activity,53,2013-04-23,1366453679,1366460678,688,rows belong to 2013-04-20
+154,unknown_person,activity,6,2013-04-20,1366435959,1366436714,84,rows belong to person 56
+155,backwards,phonelock,0,2013-04-21,1366545600,1366545600,1,end is before start
+156,unknown_person,activity,60,2013-04-21,1366543006,1366543784,92,rows belong to person 1
+157,unknown_person,activity,88,2013-04-21,1366531093,1366531847,83,rows belong to person 10
+158,impossible_value,activity,12,2013-04-21,1366546164,1366546940,92,activity is -1
+159,hole,activity,16,2013-04-21,1366580448,1366593879,1247,rows are gone
+160,unknown_person,activity,88,2013-04-21,1366562211,1366565629,344,rows belong to person 18
+161,unknown_person,activity,6,2013-04-21,1366575205,1366578083,235,rows belong to person 31
+162,unknown_person,activity,88,2013-04-21,1366594723,1366596220,162,rows belong to person 33
+163,wrong_clock,activity,41,2013-04-21,1,1929,189,clock started again in 1970
+164,late,activity,51,2013-04-23,1366517886,1366525386,740,rows belong to 2013-04-21
+165,second_app,activity,4,2013-04-22,1366613396,1366619202,574,app ran two times
+166,unknown_person,activity,11,2013-04-22,1366648616,1366650353,180,rows belong to person 16
+167,impossible_value,activity,17,2013-04-22,1366612718,1366613735,111,activity is 7
+168,copy,activity,25,2013-04-22,1366612141,1366613878,185,rows came two times
+169,late,activity,51,2013-04-23,1366671329,1366679303,747,rows belong to 2013-04-22
+170,impossible_value,activity,53,2013-04-22,1366649317,1366649853,70,activity is -1
+171,impossible_value,activity,58,2013-04-22,1366634155,1366634931,92,activity is 99
+172,copy,activity,7,2013-04-23,1366700637,1366702606,186,rows came two times
+173,late,activity,12,2013-04-25,1366718284,1366723622,533,rows belong to 2013-04-23
+174,copy,activity,24,2013-04-23,1366716725,1366717465,78,rows came two times
+175,second_app,activity,31,2013-04-23,1366718330,1366727269,824,app ran two times
+176,copy,activity,36,2013-04-23,1366769839,1366773433,327,rows came two times
+177,copy,activity,41,2013-04-23,1366759817,1366761775,201,rows came two times
+178,backwards,phonelock,54,2013-04-23,1366774145,1366774145,1,end is before start
+179,backwards,phonelock,57,2013-04-23,1366729194,1366729194,1,end is before start
+180,wrong_clock,activity,8,2013-04-24,1369449825,1369451077,137,clock is one month ahead
+181,impossible_value,activity,17,2013-04-24,1366829386,1366830406,108,activity is 99
+182,impossible_value,activity,19,2013-04-24,1366780649,1366781906,139,activity is 7
+183,impossible_value,activity,22,2013-04-24,1366800197,1366800491,45,activity is -1
+184,impossible_value,activity,39,2013-04-24,1366795788,1366796048,32,activity is 7
+185,wrong_clock,activity,51,2013-04-24,147,2360,213,clock started again in 1970
+186,hole,activity,57,2013-04-24,1366837883,1366851097,1255,rows are gone
+187,copy,activity,7,2013-04-25,1366887985,1366888281,46,rows came two times
+188,unknown_person,activity,60,2013-04-25,1366889687,1366892864,324,rows belong to person 14
+189,hole,activity,20,2013-04-25,1366919152,1366930014,1015,rows are gone
+190,wrong_clock,activity,31,2013-04-25,1369499732,1369500265,67,clock is one month ahead
+191,second_app,activity,32,2013-04-25,1366888299,1366897425,882,app ran two times
+192,copy,activity,49,2013-04-25,1366900073,1366903010,270,rows came two times
+193,second_app,activity,12,2013-04-26,1366962515,1366966899,441,app ran two times
+194,copy,activity,14,2013-04-26,1366988131,1366989866,178,rows came two times
+195,second_app,activity,16,2013-04-26,1367002682,1367013061,1012,app ran two times
+196,copy,activity,20,2013-04-26,1366958996,1366960943,197,rows came two times
+197,second_app,activity,24,2013-04-26,1366968921,1366974019,510,app ran two times
+198,wrong_clock,activity,31,2013-04-26,1369578224,1369580443,232,clock is one month ahead
+199,unknown_person,activity,11,2013-04-26,1366997634,1367000552,293,rows belong to person 51
+200,impossible_value,activity,56,2013-04-26,1366989767,1366990764,102,activity is 99
