@@ -12,6 +12,10 @@ models:
 vars:
   # phone has one week to send its rows, older rows mean that clock is wrong
   most_days_late: 7
+  # phone writes about 23 rows in one minute and then rests three minutes
+  normal_rows_in_four_minutes: 23
+  # after 30 minutes phone missed at least 7 recordings
+  longest_normal_silence_minutes: 30
 
 flags:
   send_anonymous_usage_stats: false

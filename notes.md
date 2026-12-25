@@ -45,3 +45,18 @@
 - why: one part of dbt downloads itself from github with python. python from python.org has no list of trusted certificates on mac, so it trusts nobody and stops
 - how i fixed it: package certifi has this list. SSL_CERT_FILE shows python where list is
 - i did not switch check off. python still checks that download really comes from github
+
+## 7. app that runs two times
+
+- problem: rows from second app come one second later, so they are not exact copies. check for copies found only 3 of 16,543 rows
+- first i looked at real data. normal phone writes about 23 rows in 4 minutes. person 23 on 3 april has 46, person 45 sometimes has 93
+- how i fixed it: count rows in every 4 minutes. when it is two times too many, keep only every second row. when it is four times, keep every fourth
+- price: 29 good rows out of 5,132,524 got mark too, and 218 extra rows were not found. they are at start and end, where second app ran only part of 4 minutes
+- when two apps write same thing, nobody can say which row is first one. i keep right number of rows, not right rows
+
+## 8. hole is thing that is not there
+
+- problem: every check puts mark on row. but in hole there is no row
+- how i fixed it: holes have own table. it looks at time between two rows, and longer than 30 minutes is hole. midnight goes in too, or hole at end of day is never found
+- surprise: 31 more holes than i hid. they are real. when phone writes wrong clock, its rows are missing in right place
+- now 200 of 200 are found in practice. this is not proof, because i knew these mistakes when i wrote checks. final exam will show

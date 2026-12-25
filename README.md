@@ -2,7 +2,7 @@
 
 Phones that collect sensor data for a health study go silent, send the same rows twice, or write the wrong time. If nobody notices, a model learns from wrong data. This project loads the data day by day, checks it, and stops the bad rows before anybody uses them.
 
-**This project is still being built.** Loading works, and the first checks find 150 of 200 hidden mistakes. The checks for the other 50 come next.
+**This project is still being built.** Loading and checking work. The checks find all 200 hidden mistakes in the practice data, but I knew these mistakes while I wrote the checks. The honest number will come from a final exam with new days and new mistakes.
 
 ## The data
 
@@ -26,7 +26,7 @@ It already has real problems inside. On 4 April 2013, the phone of person 45 sen
 3. `load_day.py` puts one day into PostgreSQL. Running it again does not make copies, and if something goes wrong, nothing is saved.
 4. `load_all_days.py` does this for all 67 days and counts the rows again at the end.
 5. `hide_mistakes.py` takes 630 clean days and hides 200 mistakes in them. The answers are in `answers/practice.csv`.
-6. The folder `checks` is a dbt project. It gives every row a column `problem`, which is empty when the row is good.
+6. The folder `checks` is a dbt project. It gives every row a column `problem`, which is empty when the row is good. Holes have their own table, because a missing row can not get a mark.
 7. `score.py` compares the found mistakes with the answers.
 
 What broke while I was building it, and how I fixed it, is in [notes.md](notes.md).
