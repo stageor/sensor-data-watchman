@@ -6,6 +6,11 @@ from database import open_database
 
 sensor_names = ["activity", "phonelock", "phonecharge", "dark"]
 
+days_folders = {
+    "real": Path("data/days"),
+    "practice": Path("data/practice/days"),
+}
+
 
 def load_sensor(database, sensor_name, day_file, day):
     # old rows of this day go out first, so loading same day again makes no copies
@@ -30,8 +35,8 @@ def load_sensor(database, sensor_name, day_file, day):
     return rows_in_file, rows_in_database
 
 
-def load_day(day):
-    day_folder = Path("data") / "days" / day
+def load_day(day, data_name="real"):
+    day_folder = days_folders[data_name] / day
     if not day_folder.exists():
         print("no folder for day", day)
         sys.exit(1)
@@ -39,7 +44,7 @@ def load_day(day):
     results = {}
 
     # if something goes wrong in middle, nothing is saved
-    with open_database() as database:
+    with open_database(data_name) as database:
         database.execute(Path("tables.sql").read_text())
         for sensor_name in sensor_names:
             day_file = day_folder / f"{sensor_name}.csv"

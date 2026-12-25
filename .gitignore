@@ -4,3 +4,7 @@ __pycache__/
 .env
 .pytest_cache/
 data/
+checks/target/
+checks/logs/
+checks/.user.yml
+logs/

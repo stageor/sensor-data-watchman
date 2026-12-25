@@ -1,0 +1,17 @@
+name: watchman
+version: "1.0.0"
+profile: watchman
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+models:
+  watchman:
+    +materialized: table
+
+vars:
+  # phone has one week to send its rows, older rows mean that clock is wrong
+  most_days_late: 7
+
+flags:
+  send_anonymous_usage_stats: false

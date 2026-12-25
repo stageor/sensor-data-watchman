@@ -1,0 +1,8 @@
+# tables that load_day.py fills, dbt only reads them
+sources:
+  - name: raw
+    tables:
+      - name: activity
+      - name: phonelock
+      - name: phonecharge
+      - name: dark

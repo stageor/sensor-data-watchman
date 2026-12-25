@@ -1,3 +1,5 @@
+dbt-core==1.12.8
+dbt-postgres==1.11.0
 pandas==3.1.2
 psycopg[binary]==3.3.11
 rdata==1.1.0

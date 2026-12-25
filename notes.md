@@ -31,3 +31,17 @@
 - how i fixed it: i hide mistakes only in clean days. clean means all 24 hours are there, each hour has 250 to 360 rows, and phone never wrote two rows in same second. 1,138 of 2,866 days are clean
 - days until 26 april are for practice. days after that are for final exam, i do not touch them now
 - answers/practice.csv says where each of 200 mistakes is
+
+## 5. checks found 3 copies that i did not hide
+
+- what i saw: i hid 4,863 copies, checks found 4,866
+- why: when app runs two times, second one writes same thing one second later. sometimes phone already had same row in that second, then both rows look same
+- so check was right and my count was too simple. score.py says now "rows with other name" for these 3 rows
+- after first checks 150 of 200 mistakes are found. holes and second app are still missing
+
+## 6. dbt did not install on my mac
+
+- what broke: pip stopped with "certificate verify failed"
+- why: one part of dbt downloads itself from github with python. python from python.org has no list of trusted certificates on mac, so it trusts nobody and stops
+- how i fixed it: package certifi has this list. SSL_CERT_FILE shows python where list is
+- i did not switch check off. python still checks that download really comes from github
