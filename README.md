@@ -2,7 +2,7 @@
 
 Phones that collect sensor data for a health study go silent, send the same rows twice, or write the wrong time. If nobody notices, a model learns from wrong data. This project loads the data day by day, checks it, and stops the bad rows before anybody uses them.
 
-**This project is still being built.** Loading and checking work. The checks find all 200 hidden mistakes in the practice data, but I knew these mistakes while I wrote the checks. The honest number will come from a final exam with new days and new mistakes.
+**This project is still being built.** Loading and checking work. The checks find all 200 hidden mistakes in the practice data, but I knew these mistakes while I wrote the checks. The honest number will come from a final exam with new days and new mistakes. `hide_exam.py` makes it, and it is saved here before the first run.
 
 ## The data
 
@@ -30,6 +30,7 @@ It already has real problems inside. On 4 April 2013, the phone of person 45 sen
 7. At the end there are two tables: clean rows, and rejected rows with the reason. Nothing is deleted. `day_report` says for each person and day if the day is complete.
 8. dbt runs 9 tests on these tables, for example that every row that came is either clean or rejected.
 9. `score.py` compares the found mistakes with the answers.
+10. Airflow does all of this day by day. Each run asks if the files came, loads them, runs the checks, and writes a short report. When no files come, the run is red and nothing is loaded.
 
 What broke while I was building it, and how I fixed it, is in [notes.md](notes.md).
 
@@ -42,7 +43,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 curl -L --fail --create-dirs -o data/dataset_rds.zip "https://zenodo.org/records/3529253/files/dataset_rds.zip?download=1"
-docker compose up -d --wait
+docker compose up -d --wait database
 python get_data.py
 python make_day_files.py
 python load_all_days.py
@@ -53,6 +54,15 @@ cd checks && dbt build && cd ..
 python show_result.py
 python score.py
 ```
+
+To let Airflow do the practice days by itself, start with an empty practice database:
+
+```
+docker compose exec -T database dropdb -U watchman --if-exists practice
+docker compose up -d --build --wait
+```
+
+Then open [localhost:8080/dags/watchman](http://localhost:8080/dags/watchman). The 32 days need about 10 minutes. The last one is red on purpose, because no files come on 27 April.
 
 If `pip install` stops with "certificate verify failed" on a Mac, run these two lines and try again:
 

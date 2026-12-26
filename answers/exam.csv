@@ -1,0 +1,201 @@
+mistake,kind,sensor,person,file_day,first_time,last_time,number_of_rows,remark
+1,impossible_value,activity,1,2013-04-27,1367089263,1367089560,45,activity is 5
+2,late,activity,4,2013-05-02,1367035889,1367043151,692,rows belong to 2013-04-27
+3,backwards,dark,9,2013-04-27,1367125653,1367125653,1,end is before start
+4,unknown_person,activity,21,2013-04-27,1367105884,1367106417,68,rows belong to person 16
+5,hole,activity,19,2013-04-27,1367114314,1367124659,966,hole goes over midnight
+6,impossible_value,activity,20,2013-04-27,1367047566,1367048581,115,activity is -7
+7,second_app,activity,25,2013-04-27,1367105968,1367109885,1128,3 more apps were running
+8,late,activity,41,2013-05-01,1367097332,1367102670,488,rows belong to 2013-04-27
+9,late,activity,58,2013-05-01,1367079723,1367084281,426,rows belong to 2013-04-27
+10,stuck,activity,1,2013-04-28,1367156006,1367181256,2427,sensor says 2 all the time
+11,hole,activity,3,2013-04-28,1367205212,1367211982,657,hole goes over midnight
+12,stuck,activity,9,2013-04-28,1367162094,1367185671,2134,sensor says 1 all the time
+13,impossible_value,activity,14,2013-04-28,1367138568,1367139346,93,activity is 5
+14,hole,activity,27,2013-04-28,1367206423,1367212001,545,hole goes over midnight
+15,hole,activity,31,2013-04-28,1367151389,1367158524,674,rows are gone
+16,impossible_value,activity,35,2013-04-28,1367158866,1367159134,35,activity is 42
+17,wrong_clock,activity,44,2013-04-28,1368032309,1368035492,324,clock is wrong by 10 days
+18,impossible_value,activity,49,2013-04-28,1367186982,1367188419,130,activity is 5
+19,backwards,dark,50,2013-04-28,1367164508,1367164508,1,end is before start
+20,stuck,activity,56,2013-04-28,1367129719,1367158323,2764,sensor says 2 all the time
+21,wrong_clock,activity,58,2013-04-28,956920317,956923479,317,clock is wrong by -4748 days
+22,unknown_person,activity,100,2013-04-29,1367257249,1367257767,58,rows belong to person 4
+23,hole,activity,12,2013-04-29,1367290802,1367298719,759,hole goes over midnight
+24,copy,activity,17,2013-05-04,1367290925,1367294341,347,same rows came already on 2013-04-29
+25,unknown_person,activity,26,2013-04-29,1367236685,1367239617,299,rows belong to person 20
+26,wrong_clock,activity,32,2013-04-29,1368152233,1368154695,248,clock is wrong by 10 days
+27,second_app,activity,51,2013-04-29,1367253766,1367258871,507,1 more apps were running
+28,unknown_person,activity,26,2013-04-29,1367249430,1367252128,278,rows belong to person 53
+29,stuck,activity,4,2013-04-30,1367320031,1367337356,1640,sensor says 1 all the time
+30,clock_few_hours,activity,7,2013-04-30,1367322225,1367327804,556,clock is wrong by -1 hours
+31,second_app,activity,9,2013-04-30,1367306137,1367315111,1760,2 more apps were running
+32,unknown_person,activity,26,2013-04-30,1367349798,1367351774,208,rows belong to person 10
+33,backwards,dark,31,2013-04-30,1367328084,1367328084,1,end is before start
+34,clock_few_hours,activity,42,2013-04-30,1367278885,1367288504,935,clock is wrong by -5 hours
+35,hole,activity,44,2013-04-30,1367369234,1367377451,811,rows are gone
+36,clock_few_hours,activity,45,2013-04-30,1367344898,1367358882,1328,clock is wrong by 1 hours
+37,stuck,activity,4,2013-05-01,1367447260,1367461243,1347,sensor says 2 all the time
+38,unknown_person,activity,21,2013-05-01,1367405600,1367408058,255,rows belong to person 5
+39,clock_few_hours,activity,12,2013-05-01,1367376717,1367387573,1061,clock is wrong by -5 hours
+40,copy,activity,13,2013-05-06,1367453276,1367453526,28,same rows came already on 2013-05-01
+41,copy,activity,14,2013-05-01,1367455456,1367457433,193,rows came two times on same day
+42,unknown_person,activity,26,2013-05-01,1367400152,1367402370,232,rows belong to person 17
+43,copy,activity,27,2013-05-01,1367395866,1367396825,93,rows came two times on same day
+44,late,activity,35,2013-05-08,1367403479,1367408566,505,rows belong to 2013-05-01
+45,impossible_value,activity,42,2013-05-01,1367417905,1367418390,49,activity is 5
+46,backwards,dark,56,2013-05-01,1367457095,1367457095,1,end is before start
+47,impossible_value,activity,57,2013-05-01,1367441367,1367441901,69,activity is 5
+48,second_app,activity,1,2013-05-02,1367479931,1367489336,1820,2 more apps were running
+49,impossible_value,activity,3,2013-05-02,1367534824,1367535817,106,activity is 42
+50,clock_few_hours,activity,33,2013-05-02,1367498342,1367508479,996,clock is wrong by 1 hours
+51,wrong_clock,activity,35,2013-05-02,1367636776,1367637299,64,clock is wrong by 1 days
+52,late,activity,43,2013-05-04,1367493563,1367503462,962,rows belong to 2013-05-02
+53,stuck,activity,56,2013-05-02,1367496981,1367520082,2208,sensor says 2 all the time
+54,late,activity,57,2013-05-06,1367515787,1367524960,843,rows belong to 2013-05-02
+55,backwards,dark,0,2013-05-03,1367594200,1367594200,1,end is before start
+56,unknown_person,activity,21,2013-05-03,1367575394,1367578094,278,rows belong to person 3
+57,clock_few_hours,activity,4,2013-05-03,1367559357,1367570678,1103,clock is wrong by 1 hours
+58,wrong_clock,activity,8,2013-05-03,957408977,957409755,94,clock is wrong by -4748 days
+59,stuck,activity,9,2013-05-03,1367592975,1367621122,2581,sensor says 1 all the time
+60,backwards,dark,10,2013-05-03,1367598338,1367598338,1,end is before start
+61,impossible_value,activity,35,2013-05-03,1367598395,1367599654,138,activity is 42
+62,wrong_clock,activity,3,2013-05-04,1368519342,1368520839,161,clock is wrong by 10 days
+63,wrong_clock,activity,9,2013-05-04,1365065553,1365067529,208,clock is wrong by -30 days
+64,wrong_clock,activity,10,2013-05-04,957461324,957463783,252,clock is wrong by -4748 days
+65,late,activity,17,2013-05-08,1367663971,1367673150,903,rows belong to 2013-05-04
+66,backwards,dark,19,2013-05-04,1367716316,1367716316,1,end is before start
+67,unknown_person,activity,21,2013-05-05,1367750748,1367753925,324,rows belong to person 14
+68,wrong_clock,activity,17,2013-05-05,957538793,957540529,185,clock is wrong by -4748 days
+69,late,activity,3,2013-05-09,1367814241,1367818381,417,rows belong to 2013-05-06
+70,backwards,dark,4,2013-05-06,1367875839,1367875839,1,end is before start
+71,unknown_person,activity,26,2013-05-06,1367819347,1367822236,282,rows belong to person 8
+72,unknown_person,activity,61,2013-05-06,1367852049,1367853546,161,rows belong to person 16
+73,clock_few_hours,activity,30,2013-05-07,1367948833,1367955586,655,clock is wrong by -1 hours
+74,clock_few_hours,activity,36,2013-05-07,1367927377,1367938959,1137,clock is wrong by 5 hours
+75,impossible_value,activity,57,2013-05-07,1367964542,1367965560,117,activity is -7
+76,second_app,activity,17,2013-05-08,1368001284,1368010263,2580,3 more apps were running
+77,impossible_value,activity,23,2013-05-08,1367999804,1368001062,137,activity is -7
+78,clock_few_hours,activity,27,2013-05-08,1368061880,1368069140,716,clock is wrong by 5 hours
+79,stuck,activity,33,2013-05-08,1367989014,1368015185,2495,sensor says 1 all the time
+80,second_app,activity,34,2013-05-08,1368034859,1368043271,791,1 more apps were running
+81,hole,activity,35,2013-05-08,1368066959,1368076859,973,hole goes over midnight
+82,impossible_value,activity,43,2013-05-08,1368030378,1368030914,68,activity is 1000
+83,wrong_clock,activity,46,2013-05-08,1368146447,1368148879,222,clock is wrong by 1 days
+84,wrong_clock,activity,8,2013-05-09,1368216642,1368219559,293,clock is wrong by 1 days
+85,unknown_person,activity,21,2013-05-09,1368150354,1368153019,254,rows belong to person 9
+86,impossible_value,activity,23,2013-05-09,1368092963,1368093957,107,activity is 1000
+87,second_app,activity,27,2013-05-09,1368094367,1368101394,2085,3 more apps were running
+88,late,activity,7,2013-05-14,1368214706,1368218545,371,rows belong to 2013-05-10
+89,backwards,dark,8,2013-05-10,1368221003,1368221003,1,end is before start
+90,hole,activity,27,2013-05-10,1368227549,1368238406,1060,rows are gone
+91,second_app,activity,31,2013-05-10,1368236856,1368243412,1296,2 more apps were running
+92,copy,activity,35,2013-05-10,1368221779,1368223029,139,rows came two times on same day
+93,clock_few_hours,activity,44,2013-05-10,1368197523,1368210975,1278,clock is wrong by 1 hours
+94,late,activity,51,2013-05-11,1368197280,1368205739,816,rows belong to 2013-05-10
+95,late,activity,5,2013-05-16,1368276978,1368280574,349,rows belong to 2013-05-11
+96,copy,activity,7,2013-05-11,1368327951,1368328000,18,rows came two times on same day
+97,impossible_value,activity,10,2013-05-11,1368298518,1368298817,41,activity is 1000
+98,copy,activity,17,2013-05-11,1368286279,1368286577,47,rows came two times on same day
+99,clock_few_hours,activity,27,2013-05-11,1368255150,1368264569,927,clock is wrong by 1 hours
+100,unknown_person,activity,100,2013-05-11,1368274250,1368274786,69,rows belong to person 31
+101,stuck,activity,35,2013-05-11,1368261383,1368286656,2457,sensor says 1 all the time
+102,late,activity,51,2013-05-12,1368313463,1368317121,371,rows belong to 2013-05-11
+103,copy,activity,10,2013-05-14,1368392615,1368395792,315,same rows came already on 2013-05-12
+104,copy,activity,14,2013-05-17,1368363385,1368366753,324,same rows came already on 2013-05-12
+105,late,activity,27,2013-05-13,1368346367,1368355284,871,rows belong to 2013-05-12
+106,stuck,activity,30,2013-05-12,1368361230,1368384589,2253,sensor says 1 all the time
+107,hole,activity,45,2013-05-12,1368413415,1368419475,577,hole goes over midnight
+108,hole,activity,13,2013-05-13,1368486973,1368499993,1131,rows are gone
+109,wrong_clock,activity,35,2013-05-13,1365842044,1365843034,105,clock is wrong by -30 days
+110,clock_few_hours,activity,41,2013-05-13,1368453921,1368464293,1016,clock is wrong by 5 hours
+111,copy,activity,44,2013-05-13,1368496507,1368498246,186,rows came two times on same day
+112,wrong_clock,activity,51,2013-05-13,958274315,958275791,154,clock is wrong by -4748 days
+113,impossible_value,activity,53,2013-05-13,1368487317,1368488095,93,activity is -7
+114,clock_few_hours,activity,9,2013-05-14,1368517330,1368525306,787,clock is wrong by -1 hours
+115,backwards,dark,10,2013-05-14,1368539673,1368539673,1,end is before start
+116,copy,activity,17,2013-05-17,1368570026,1368570562,69,same rows came already on 2013-05-14
+117,late,activity,23,2013-05-19,1368570633,1368580031,879,rows belong to 2013-05-14
+118,second_app,activity,27,2013-05-14,1368551211,1368561144,1946,2 more apps were running
+119,hole,activity,30,2013-05-14,1368540558,1368548739,785,rows are gone
+120,late,activity,44,2013-05-16,1368535400,1368544580,894,rows belong to 2013-05-14
+121,backwards,dark,46,2013-05-14,1368529714,1368529714,1,end is before start
+122,stuck,activity,53,2013-05-14,1368546870,1368572850,2520,sensor says 1 all the time
+123,stuck,activity,57,2013-05-14,1368511981,1368523801,1151,sensor says 1 all the time
+124,backwards,dark,58,2013-05-14,1368584859,1368584859,1,end is before start
+125,copy,activity,4,2013-05-15,1368646196,1368647214,111,rows came two times on same day
+126,clock_few_hours,activity,16,2013-05-15,1368654103,1368657974,380,clock is wrong by -5 hours
+127,clock_few_hours,activity,19,2013-05-15,1368623180,1368628278,507,clock is wrong by 1 hours
+128,copy,activity,27,2013-05-21,1368601815,1368602114,47,same rows came already on 2013-05-15
+129,hole,activity,32,2013-05-15,1368662571,1368669785,676,rows are gone
+130,late,activity,51,2013-05-19,1368639314,1368644630,490,rows belong to 2013-05-15
+131,second_app,activity,56,2013-05-15,1368636955,1368643973,682,1 more apps were running
+132,stuck,activity,58,2013-05-15,1368622851,1368644028,2062,sensor says 1 all the time
+133,hole,activity,4,2013-05-16,1368760952,1368766051,510,hole goes over midnight
+134,hole,activity,13,2013-05-16,1368755256,1368767557,1153,hole goes over midnight
+135,late,activity,18,2013-05-22,1368732421,1368739379,647,rows belong to 2013-05-16
+136,late,activity,46,2013-05-23,1368728070,1368733408,478,rows belong to 2013-05-16
+137,impossible_value,activity,12,2013-05-17,1368811559,1368812066,38,activity is -7
+138,unknown_person,activity,61,2013-05-17,1368841563,1368844461,277,rows belong to person 19
+139,impossible_value,activity,27,2013-05-17,1368835152,1368835931,93,activity is -7
+140,hole,activity,4,2013-05-18,1368928303,1368942761,1411,hole goes over midnight
+141,unknown_person,activity,100,2013-05-18,1368862316,1368864975,263,rows belong to person 35
+142,wrong_clock,activity,44,2013-05-18,1368946362,1368948088,181,clock is wrong by 1 days
+143,stuck,activity,5,2013-05-19,1368973014,1368997033,2283,sensor says 2 all the time
+144,second_app,activity,35,2013-05-19,1368996762,1369006606,1872,2 more apps were running
+145,clock_few_hours,activity,44,2013-05-19,1368945953,1368954148,782,clock is wrong by -5 hours
+146,hole,activity,46,2013-05-19,1369000944,1369012524,1102,rows are gone
+147,clock_few_hours,activity,8,2013-05-20,1369069163,1369083144,1352,clock is wrong by 1 hours
+148,wrong_clock,activity,27,2013-05-20,1366459139,1366460157,116,clock is wrong by -30 days
+149,wrong_clock,activity,43,2013-05-20,1366473423,1366476361,293,clock is wrong by -30 days
+150,backwards,dark,44,2013-05-20,1369104565,1369104565,1,end is before start
+151,backwards,dark,46,2013-05-20,1369050799,1369050799,1,end is before start
+152,clock_few_hours,activity,56,2013-05-20,1369100758,1369110895,989,clock is wrong by 1 hours
+153,late,activity,58,2013-05-27,1369091895,1369098667,658,rows belong to 2013-05-20
+154,copy,activity,4,2013-05-24,1369168868,1369170306,114,same rows came already on 2013-05-21
+155,second_app,activity,10,2013-05-21,1369161190,1369166468,484,1 more apps were running
+156,stuck,activity,27,2013-05-21,1369163133,1369184997,2096,sensor says 2 all the time
+157,copy,activity,31,2013-05-27,1369156537,1369156779,25,same rows came already on 2013-05-21
+158,second_app,activity,36,2013-05-21,1369185493,1369192102,1950,3 more apps were running
+159,copy,activity,57,2013-05-21,1369159978,1369161471,159,rows came two times on same day
+160,second_app,activity,4,2013-05-22,1369215643,1369223140,741,1 more apps were running
+161,hole,activity,8,2013-05-22,1369279246,1369289622,1006,hole goes over midnight
+162,second_app,activity,9,2013-05-22,1369232124,1369242441,948,1 more apps were running
+163,backwards,dark,19,2013-05-22,1369257247,1369257247,1,end is before start
+164,stuck,activity,32,2013-05-22,1369266615,1369278917,1125,sensor says 1 all the time
+165,wrong_clock,activity,44,2013-05-22,1369320381,1369323055,267,clock is wrong by 1 days
+166,hole,activity,56,2013-05-22,1369203729,1369218908,1482,rows are gone
+167,stuck,activity,57,2013-05-22,1369231036,1369259624,2630,sensor says 2 all the time
+168,stuck,activity,10,2013-05-23,1369287110,1369314497,2634,sensor says 2 all the time
+169,wrong_clock,activity,16,2013-05-23,1369403925,1369404704,93,clock is wrong by 1 days
+170,late,activity,35,2013-05-24,1369322914,1369333054,996,rows belong to 2013-05-23
+171,stuck,activity,44,2013-05-23,1369300458,1369312031,1131,sensor says 1 all the time
+172,impossible_value,activity,56,2013-05-23,1369336953,1369338452,158,activity is -7
+173,copy,activity,8,2013-05-24,1369396926,1369399864,300,rows came two times on same day
+174,copy,activity,9,2013-05-27,1369436361,1369438520,207,same rows came already on 2013-05-24
+175,copy,activity,43,2013-05-28,1369428192,1369431349,301,same rows came already on 2013-05-24
+176,stuck,activity,58,2013-05-24,1369390300,1369411501,2060,sensor says 2 all the time
+177,unknown_person,activity,100,2013-05-25,1369472320,1369475471,314,rows belong to person 30
+178,hole,activity,2,2013-05-26,1369550300,1369567629,1684,rows are gone
+179,impossible_value,activity,12,2013-05-26,1369621983,1369623441,139,activity is 5
+180,wrong_clock,activity,18,2013-05-26,1369672965,1369675124,195,clock is wrong by 1 days
+181,backwards,dark,19,2013-05-26,1369583528,1369583528,1,end is before start
+182,clock_few_hours,activity,30,2013-05-26,1369583705,1369588543,473,clock is wrong by -5 hours
+183,second_app,activity,32,2013-05-26,1369588273,1369595769,643,1 more apps were running
+184,unknown_person,activity,26,2013-05-26,1369596047,1369598025,211,rows belong to person 57
+185,unknown_person,activity,100,2013-05-27,1369648564,1369649823,139,rows belong to person 17
+186,copy,activity,56,2013-05-27,1369649176,1369652052,276,rows came two times on same day
+187,second_app,activity,0,2013-05-28,1369740503,1369746354,1632,3 more apps were running
+188,backwards,dark,10,2013-05-28,1369756212,1369756212,1,end is before start
+189,backwards,dark,31,2013-05-28,1369757712,1369757712,1,end is before start
+190,backwards,dark,34,2013-05-28,1369770210,1369770210,1,end is before start
+191,second_app,activity,51,2013-05-28,1369728739,1369734620,1158,2 more apps were running
+192,second_app,activity,10,2013-05-29,1369823589,1369833007,868,1 more apps were running
+193,backwards,dark,17,2013-05-29,1369840317,1369840317,1,end is before start
+194,impossible_value,activity,30,2013-05-29,1369863195,1369864434,132,activity is 5
+195,wrong_clock,activity,36,2013-05-29,1370678244,1370679929,164,clock is wrong by 10 days
+196,clock_few_hours,activity,51,2013-05-30,1369929897,1369936167,607,clock is wrong by -1 hours
+197,second_app,activity,56,2013-05-30,1369917288,1369925311,2211,3 more apps were running
+198,hole,activity,57,2013-05-30,1369910696,1369926597,1556,rows are gone
+199,unknown_person,activity,26,2013-05-31,1370025554,1370027003,144,rows belong to person 17
+200,unknown_person,activity,100,2013-05-31,1370013660,1370017058,336,rows belong to person 51

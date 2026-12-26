@@ -1,8 +1,12 @@
 import csv
+import sys
 
 from database import open_database
 
+# word after score.py says which answers to use
 data_name = "practice"
+if len(sys.argv) > 1:
+    data_name = sys.argv[1]
 
 # left is kind of mistake that i hid, right is name that checks give
 names_in_checks = {
@@ -14,6 +18,9 @@ names_in_checks = {
     "unknown_person": "unknown_person",
     "second_app": "too_many_rows",
     "backwards": "backwards",
+    # these two are only in exam
+    "clock_few_hours": "wrong_clock",
+    "stuck": "stuck",
 }
 
 # mistake is found when at least 90 of 100 rows are found
@@ -81,7 +88,7 @@ def score_holes(answers, holes):
     # rows with wrong clock or wrong person are missing in their real place, so they leave hole too
     places_with_missing_rows = set()
     for answer in answers:
-        if answer["kind"] == "wrong_clock":
+        if answer["kind"] in ("wrong_clock", "clock_few_hours"):
             places_with_missing_rows.add((answer["person"], answer["file_day"]))
         if answer["kind"] == "unknown_person":
             real_person = int(answer["remark"].split()[-1])
@@ -92,8 +99,8 @@ def score_holes(answers, holes):
     for person, day, start_time, end_time in holes:
         hidden_hole = None
         for answer in answers:
-            same_place = answer["person"] == person and answer["file_day"] == str(day)
-            if answer["kind"] == "hole" and same_place:
+            # hole can go over midnight, so only person and time must fit
+            if answer["kind"] == "hole" and answer["person"] == person:
                 if start_time < answer["last_time"] and end_time > answer["first_time"]:
                     hidden_hole = answer
 
@@ -134,6 +141,9 @@ if __name__ == "__main__":
                 rows_found = rows_found + answer["rows_found"]
                 if answer["rows_found"] >= needed_share * answer["number_of_rows"]:
                     mistakes_found = mistakes_found + 1
+        # practice has not all kinds
+        if mistakes_hidden == 0:
+            continue
         all_found = all_found + mistakes_found
         print(f"{kind:18} {mistakes_found:>2} of {mistakes_hidden} {rows_found:>12,} {rows_hidden:>12,}")
 

@@ -69,3 +69,19 @@
 - best one is no_row_is_lost: rows that came = clean rows + rejected rows. it was red 5 times out of 6
 - rejected rows are not deleted. they have own table with reason, so somebody can look again
 - late rows are not bad rows, they only came later. they stay in clean table with mark came_late
+
+## 10. airflow does it alone
+
+- until now i started everything by hand. airflow starts one run for each day: files_came, load_files, check_rows, report_day
+- airflow and dbt want different versions of same packages. so dbt has its own python folder inside docker image
+- test: practice database was empty, airflow filled it day by day. 31 days, then result was same as by hand: 5,099,204 clean rows and 33,320 rejected
+- on 27 april no files come. this run is red, and that is right. airflow tries one more time, then stops before it loads anything. green run without data would be lie
+- weak point: check_rows makes all tables new every day. so each day is slower, last day needs about 22 seconds. for years of data it must work only on new rows
+
+## 11. final exam
+
+- practice says 200 of 200, but i knew these mistakes. so i made exam: 200 new mistakes in 508 clean days after 26 april
+- old kinds have new details: copy that comes days later, hole that goes over midnight, second app that starts some seconds later, up to four apps at same time
+- two kinds are completely new, and i have no check for them: clock is wrong by few hours, and sensor that says same thing for hours
+- rule: exam goes on github before first run. after that i change no check, so nobody can say that i fixed checks for exam
+- numbers in checks, like 23 rows in 4 minutes, are from practice days
