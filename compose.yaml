@@ -17,5 +17,36 @@ services:
       interval: 2s
       retries: 30
 
+  airflow:
+    build: ./airflow_image
+    command: standalone
+    depends_on:
+      database:
+        # airflow waits until database is ready
+        condition: service_healthy
+    environment:
+      # inside docker database has its own name and normal door 5432
+      DATABASE_HOST: database
+      DATABASE_PORT: "5432"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # new plan starts at once, without click
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      # no login, because page opens only on this laptop
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+      # airflow can only read project folder, so dbt writes its files here
+      DBT_TARGET_PATH: /tmp/dbt/target
+      DBT_LOG_PATH: /tmp/dbt/logs
+      PYTHONDONTWRITEBYTECODE: "1"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      # ro means read only
+      - .:/opt/project:ro
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 5s
+      retries: 60
+
 volumes:
   database_files:

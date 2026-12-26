@@ -2,13 +2,14 @@ import csv
 import sys
 from pathlib import Path
 
-from database import open_database
+from database import make_database, open_database
 
 sensor_names = ["activity", "phonelock", "phonecharge", "dark"]
 
 days_folders = {
     "real": Path("data/days"),
     "practice": Path("data/practice/days"),
+    "exam": Path("data/exam/days"),
 }
 
 
@@ -55,12 +56,17 @@ def load_day(day, data_name="real"):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) < 2:
         print("write day too, like this: python load_day.py 2013-04-04")
         sys.exit(1)
 
     day = sys.argv[1]
-    results = load_day(day)
+    data_name = "real"
+    if len(sys.argv) > 2:
+        data_name = sys.argv[2]
+
+    make_database(data_name)
+    results = load_day(day, data_name)
 
     print("day", day)
     for sensor_name in sensor_names:
