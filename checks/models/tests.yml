@@ -1,0 +1,34 @@
+# dbt runs these tests after it made tables
+# if one test finds something, dbt stops and shows red line
+models:
+  - name: activity_clean
+    columns:
+      - name: person
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('study_people')
+                field: person
+      - name: activity
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3]
+                quote: false
+
+  - name: activity_rejected
+    columns:
+      - name: problem
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["unknown_person", "impossible_value", "wrong_clock", "copy", "too_many_rows"]
+
+  - name: phone_times_rejected
+    columns:
+      - name: problem
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["unknown_person", "backwards", "wrong_clock", "copy"]

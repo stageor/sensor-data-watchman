@@ -60,3 +60,12 @@
 - how i fixed it: holes have own table. it looks at time between two rows, and longer than 30 minutes is hole. midnight goes in too, or hole at end of day is never found
 - surprise: 31 more holes than i hid. they are real. when phone writes wrong clock, its rows are missing in right place
 - now 200 of 200 are found in practice. this is not proof, because i knew these mistakes when i wrote checks. final exam will show
+
+## 9. who tests tests
+
+- dbt has 9 tests for my tables. first run: all green. but green test can also mean that test does nothing
+- so tables were broken on purpose: copies left in, late rows forgotten, unknown people left in, and so on, 6 times
+- each time at least one test was red. now i trust them
+- best one is no_row_is_lost: rows that came = clean rows + rejected rows. it was red 5 times out of 6
+- rejected rows are not deleted. they have own table with reason, so somebody can look again
+- late rows are not bad rows, they only came later. they stay in clean table with mark came_late

@@ -27,7 +27,9 @@ It already has real problems inside. On 4 April 2013, the phone of person 45 sen
 4. `load_all_days.py` does this for all 67 days and counts the rows again at the end.
 5. `hide_mistakes.py` takes 630 clean days and hides 200 mistakes in them. The answers are in `answers/practice.csv`.
 6. The folder `checks` is a dbt project. It gives every row a column `problem`, which is empty when the row is good. Holes have their own table, because a missing row can not get a mark.
-7. `score.py` compares the found mistakes with the answers.
+7. At the end there are two tables: clean rows, and rejected rows with the reason. Nothing is deleted. `day_report` says for each person and day if the day is complete.
+8. dbt runs 9 tests on these tables, for example that every row that came is either clean or rejected.
+9. `score.py` compares the found mistakes with the answers.
 
 What broke while I was building it, and how I fixed it, is in [notes.md](notes.md).
 
@@ -48,6 +50,7 @@ python find_clean_days.py
 python hide_mistakes.py
 python load_all_days.py practice
 cd checks && dbt build && cd ..
+python show_result.py
 python score.py
 ```
 
