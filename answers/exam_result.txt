@@ -1,0 +1,17 @@
+kind                  found   rows found  rows hidden
+copy               20 of 20        3,299        3,299
+hole               19 of 20       19,364       19,518
+late               20 of 20       13,056       13,056
+wrong_clock        20 of 20        3,936        3,936
+impossible_value   20 of 20        1,903        1,903
+unknown_person     20 of 20        4,450        4,450
+second_app         10 of 20       22,803       27,102
+backwards          20 of 20           20           20
+clock_few_hours     0 of 20          208       17,585
+stuck               0 of 20            0       41,998
+
+mistakes found:            149 of 200
+rows with other name:      13940
+good rows marked:          669 of 4,166,486
+holes from other mistakes: 49
+wrong holes:               2

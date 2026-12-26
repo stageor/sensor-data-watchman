@@ -2,7 +2,36 @@
 
 Phones that collect sensor data for a health study go silent, send the same rows twice, or write the wrong time. If nobody notices, a model learns from wrong data. This project loads the data day by day, checks it, and stops the bad rows before anybody uses them.
 
-**This project is still being built.** Loading and checking work. The checks find all 200 hidden mistakes in the practice data, but I knew these mistakes while I wrote the checks. The honest number will come from a final exam with new days and new mistakes. `hide_exam.py` makes it, and it is saved here before the first run.
+**This project is still being built.** Loading, checking and Airflow work. A live page comes next.
+
+## Result
+
+The final exam has 200 hidden mistakes in new data that the checks had never seen: 508 days, from 44 people. It was saved on GitHub before the first run, and no check was changed after it. `answers/exam_result.txt` has the full output.
+
+| Hidden mistake | Found |
+|---|---|
+| copy: the same rows came two times | 20 of 20 |
+| hole: hours are missing | 19 of 20 |
+| late: rows came up to 7 days later | 20 of 20 |
+| wrong_clock: the date is wrong | 20 of 20 |
+| impossible_value: the activity does not exist | 20 of 20 |
+| unknown_person: nobody in the study has this number | 20 of 20 |
+| second_app: the app ran two, three or four times | 10 of 20 |
+| backwards: the end is before the start | 20 of 20 |
+| clock_few_hours: the clock is wrong by 1 to 5 hours | 0 of 20 |
+| stuck: the sensor says the same thing for hours | 0 of 20 |
+| **Together** | **149 of 200** |
+
+669 of 4,166,486 rows were good and got a mark anyway.
+
+The last two kinds are new in the exam, and there is no check for them. On the practice data the score is 200 of 200, but I knew those mistakes while I wrote the checks. The exam is the honest number.
+
+## What it can not do
+
+- **Stuck sensor.** If the sensor says "running" for five hours, every row looks normal. These rows go into the clean table.
+- **Clock wrong by a few hours.** The Watchman saw a hole in all 20 cases, because the rows are missing at the right time. But it does not say that the clock is the reason.
+- **Right name for a second app.** In 9 of the 10 cases that count as missed, enough extra rows were stopped, but part of them got the name "copy". When two apps write the same thing in the same second, the rows look exactly the same.
+- **Holes over midnight.** The check looks at each day alone. One hole had 26 minutes before midnight, which is under the limit of 30, so this part was not seen.
 
 ## The data
 
@@ -25,7 +54,7 @@ It already has real problems inside. On 4 April 2013, the phone of person 45 sen
 2. `make_day_files.py` makes one folder for each day, because real data also comes day by day.
 3. `load_day.py` puts one day into PostgreSQL. Running it again does not make copies, and if something goes wrong, nothing is saved.
 4. `load_all_days.py` does this for all 67 days and counts the rows again at the end.
-5. `hide_mistakes.py` takes 630 clean days and hides 200 mistakes in them. The answers are in `answers/practice.csv`.
+5. `hide_mistakes.py` takes 630 clean days and hides 200 mistakes in them. The answers are in `answers/practice.csv`. `hide_exam.py` does the same for the final exam.
 6. The folder `checks` is a dbt project. It gives every row a column `problem`, which is empty when the row is good. Holes have their own table, because a missing row can not get a mark.
 7. At the end there are two tables: clean rows, and rejected rows with the reason. Nothing is deleted. `day_report` says for each person and day if the day is complete.
 8. dbt runs 9 tests on these tables, for example that every row that came is either clean or rejected.
@@ -53,6 +82,15 @@ python load_all_days.py practice
 cd checks && dbt build && cd ..
 python show_result.py
 python score.py
+```
+
+For the final exam:
+
+```
+python hide_exam.py
+python load_all_days.py exam
+cd checks && dbt build --target exam && cd ..
+python score.py exam
 ```
 
 To let Airflow do the practice days by itself, start with an empty practice database:

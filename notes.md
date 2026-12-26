@@ -85,3 +85,13 @@
 - two kinds are completely new, and i have no check for them: clock is wrong by few hours, and sensor that says same thing for hours
 - rule: exam goes on github before first run. after that i change no check, so nobody can say that i fixed checks for exam
 - numbers in checks, like 23 rows in 4 minutes, are from practice days
+
+## 12. exam result: 149 of 200
+
+- good: copy, late, wrong date, wrong value, unknown person and backwards are all found, also with new details
+- stuck sensor: 0 of 20. each row looks normal alone. to find it, check must know how long person can really run
+- clock wrong by few hours: 0 of 20. in all 20 cases hole was found, but check does not know why rows are missing
+- second app: only 10 of 20 have right name. in 9 of other 10 enough rows were stopped, but part of them has name "copy". in practice second app was always one second later, so this was too easy and i did not see it
+- hole over midnight: 1 of 10 missed. 26 minutes before midnight and 69 after. my check looks at each day alone, so 26 minutes looked fine
+- i could fix this now, but i do not. checks that are changed after exam need new exam
+- lesson: practice says 100 of 100, exam says 75 of 100. difference is mistakes that i did not think of
