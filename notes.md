@@ -102,3 +102,11 @@
 - how i fixed it: tests make their own small day. eight people, each has one mistake, so i know right answer for each
 - github starts empty database, loads this day, runs dbt and then 11 tests. nothing from my laptop is needed
 - one test is only for person 1, who has no mistake. check that marks everything would find all mistakes too, but it would be useless
+
+## 14. one phone out of 49
+
+- now all real data: 22,842,191 rows came, 21,017,360 are clean, 1,824,831 are rejected. 774 of 2,866 days have hole
+- surprise: person 59 has 79 of 100 rejected rows. other phones rest three minutes after each recording, this one did not
+- are these rows wrong? no. but person 59 would count about four times in every average, and nobody would see why
+- so watchman does not say "wrong", it says "too many rows". reason is next to row, and person decides
+- here i have no answers file, so i can not say how many mistakes are missed. for this i need exam

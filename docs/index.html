@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensor Data Watchman</title>
+<meta name="description" content="49 phones, 66 days, 22.8 million rows. See where the phones went silent and where they wrote everything twice.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0d0f'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23f3f4f6' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #14181c; --soft: #5b636b; --rule: #e3e7ea; --mist: #f4f6f7;
+  --good: #dfe4e7; --bad-1: #efc3ac; --bad-2: #d98a63; --bad-3: #b0522a; --bad-4: #6b2408;
+  --kept: #4a535b; --stopped: #b0522a;
+  --show: "Spectral", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --edge: 2rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: #fff; font: 400 17px/1.6 var(--sans); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 84rem; margin: 0 auto; padding: 0 var(--edge); }
+
+.top { border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 1.05rem; padding-bottom: 1.05rem; }
+.top a { text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.brand { font: 300 19px/1.3 var(--show); letter-spacing: -0.01em; }
+.top nav { font-size: 15px; white-space: nowrap; }
+
+.intro { padding-top: 3.4rem; padding-bottom: 2.6rem; }
+h1 { font: 300 clamp(32px, 4.3vw, 60px)/1.08 var(--show); letter-spacing: -0.03em; margin: 0 0 1.2rem; }
+h1 span { display: block; }
+.intro p { margin: 0; max-width: 46rem; text-wrap: pretty; }
+h2 { font: 300 27px/1.2 var(--show); letter-spacing: -0.015em; margin: 0; }
+button, select { font: inherit; color: inherit; }
+
+.stage { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(20rem, 1fr); gap: 3.4rem; padding-bottom: 5.5rem; }
+.stage > * { min-width: 0; }
+
+.views { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.6rem; margin-bottom: 1.1rem; }
+.views button { padding: 0.25rem 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--soft); cursor: pointer; }
+.views button:hover { color: var(--ink); }
+.views button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+
+.grid { display: block; width: 100%; height: auto; cursor: pointer; touch-action: manipulation; }
+.grid text { font: 400 9.5px var(--sans); fill: var(--soft); }
+.grid .on { font-weight: 600; fill: var(--ink); }
+.grid .empty { fill: none; stroke: var(--rule); }
+.grid .picked { fill: none; stroke: var(--ink); stroke-width: 2; }
+.grid .near { fill: none; stroke: var(--ink); stroke-width: 1; }
+
+.key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.3rem; margin: 1rem 0 0; padding: 0; list-style: none; color: var(--soft); font-size: 14px; }
+.key i { display: inline-block; width: 12px; height: 12px; margin-right: 0.45rem; vertical-align: -1px; border-radius: 2px; }
+.pointed { min-height: 1.6em; margin: 0.8rem 0 0; font-size: 15px; }
+
+.choose { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1rem; margin-bottom: 1.8rem; }
+.choose label { display: block; color: var(--soft); font-size: 14px; }
+.choose select { width: 100%; margin-top: 0.25rem; padding: 0.5rem 0.6rem; border: 1px solid #b9c0c6; border-radius: 6px; background: #fff; }
+.day p { margin: 0.8rem 0 0; text-wrap: pretty; }
+.bars { display: block; width: 100%; height: auto; margin-top: 1.4rem; }
+.bars text { font: 400 12px var(--sans); fill: var(--soft); }
+.bars .hot { fill: transparent; }
+.bars .hot:hover { fill: rgba(20, 24, 28, 0.06); }
+.day details { margin-top: 1rem; font-size: 15px; }
+.day summary { cursor: pointer; }
+.day table { width: 100%; margin-top: 0.6rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.day th, .day td { padding: 0.2rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: right; }
+.day th:first-child { text-align: left; }
+
+.tips { margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.tips button { display: block; width: 100%; padding: 0.65rem 0; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; cursor: pointer; }
+.tips button:hover { background: var(--mist); }
+
+.facts { background: var(--mist); }
+.facts .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; padding-top: 4rem; padding-bottom: 4rem; }
+.facts p { margin: 0.7rem 0 0; text-wrap: pretty; }
+
+.exam .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 4rem; padding-top: 5rem; padding-bottom: 5.5rem; }
+.exam p { margin: 1rem 0 0; text-wrap: pretty; }
+.exam table { width: 100%; border-collapse: collapse; }
+.exam th, .exam td { padding: 0.55rem 0; border-bottom: 1px solid var(--rule); text-align: left; font-weight: 400; vertical-align: middle; }
+.exam td:last-child { width: 5.4rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.boxes { display: grid; grid-template-columns: repeat(20, 9px); gap: 3px; }
+.boxes i { height: 9px; border-radius: 1.5px; background: var(--kept); }
+.boxes i.no { background: none; box-shadow: inset 0 0 0 1px var(--bad-3); }
+
+footer { border-top: 1px solid var(--rule); color: var(--soft); font-size: 15px; }
+footer .wrap { padding-top: 1.6rem; padding-bottom: 2.4rem; }
+footer p { margin: 0 0 0.5rem; max-width: 60rem; }
+
+@media (max-width: 68rem) {
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; }
+  .facts .wrap { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .exam .wrap { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+}
+@media (max-width: 40rem) {
+  :root { --edge: 1.25rem; }
+  .intro { padding-top: 2.2rem; padding-bottom: 1.8rem; }
+  .grid text { display: none; }
+  .grid .month { display: block; font-size: 26px; }
+  .boxes { grid-template-columns: repeat(10, 9px); }
+  .stage, .exam .wrap, .facts .wrap { padding-bottom: 3.2rem; }
+  .facts .wrap, .exam .wrap { padding-top: 3rem; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="brand">Sensor Data Watchman</span>
+    <nav><a href="https://github.com/stageor/sensor-data-watchman">Code on GitHub</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <h1><span>49 phones, 66 days.</span> <span>Which rows can you trust?</span></h1>
+    <p>Phones in a health study go silent for hours, or write everything two times. If nobody notices, a model learns from wrong data. Every small square is one phone on one day. Choose one to see what the Watchman found.</p>
+  </div>
+
+  <div class="wrap stage">
+    <section aria-label="All phones and all days">
+      <div class="views" role="group" aria-label="What the colors show">
+        <button type="button" data-view="holes" aria-pressed="true">Missing hours</button>
+        <button type="button" data-view="extra" aria-pressed="false">Too many rows</button>
+      </div>
+      <svg class="grid" id="grid" role="img" aria-label="One square for each phone and day. Use the two lists, Person and Day, to choose a square."></svg>
+      <ul class="key" id="key"></ul>
+      <p class="pointed" id="pointed" aria-hidden="true"></p>
+    </section>
+
+    <section class="day" aria-labelledby="day-title">
+      <div class="choose">
+        <label>Person<select id="person"></select></label>
+        <label>Day<select id="date"></select></label>
+      </div>
+      <div aria-live="polite">
+        <h2 id="day-title"></h2>
+        <p id="story"></p>
+      </div>
+      <svg class="bars" id="bars" viewBox="0 0 480 250" role="img" aria-labelledby="day-title"></svg>
+      <ul class="key">
+        <li><i style="background:var(--kept)"></i>kept</li>
+        <li><i style="background:var(--stopped)"></i>stopped</li>
+        <li><i style="background:#f7e4da"></i>no rows at all</li>
+      </ul>
+      <p class="pointed" id="hour" aria-hidden="true"></p>
+      <details>
+        <summary>Numbers of this day</summary>
+        <table>
+          <thead><tr><th scope="col">Hour</th><th scope="col">Kept</th><th scope="col">Stopped</th></tr></thead>
+          <tbody id="numbers"></tbody>
+        </table>
+      </details>
+      <ul class="tips">
+        <li><button type="button" data-person="45" data-day="2013-04-04">Silent for two hours, then 4,765 rows in one hour</button></li>
+        <li><button type="button" data-person="23" data-day="2013-04-03">In the afternoon the app starts to run two times</button></li>
+        <li><button type="button" data-person="59" data-day="2013-04-20">The phone that never took a rest</button></li>
+        <li><button type="button" data-person="16" data-day="2013-04-10">An ordinary day</button></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="facts">
+    <div class="wrap">
+      <div>
+        <h2>8 of 100 rows were stopped</h2>
+        <p>22,842,191 rows came. The Watchman kept 21,017,360 and stopped 1,824,831. Nothing is deleted. Each stopped row stays in its own table, with the reason next to it.</p>
+      </div>
+      <div>
+        <h2>One phone made most of them</h2>
+        <p>Person 59 is behind 79 of 100 stopped rows. Other phones record for one minute and rest for three. This phone recorded almost without a rest. Its rows are not wrong, but without the Watchman this one person would count about four times.</p>
+      </div>
+      <div>
+        <h2>Every fourth day has a hole</h2>
+        <p>On 774 of 2,866 days a phone was silent for more than 30 minutes. For 64 of them this is the first or the last day of a person, so a half day is normal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="exam">
+    <div class="wrap">
+      <div>
+        <h2>How good is the Watchman?</h2>
+        <p>I hid 200 mistakes in clean days that the checks had never seen. The answers were on GitHub before the first run. <strong id="found"></strong></p>
+        <p>The last two kinds are new, and there is no check for them. A sensor that says “running” for five hours looks normal in every single row. When the clock is wrong by a few hours, the Watchman sees the hole, but not the reason.</p>
+        <p>On the practice data it found all 200. The exam is the honest number.</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Hidden mistake</th><th scope="col">20 of each kind</th><td>Found</td></tr></thead>
+        <tbody id="exam"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This page shows only how many rows came in each hour, not what a person was doing. The people in the data have numbers, no names.</p>
+    <p>Data: <a href="https://zenodo.org/records/3529253">studentlife data in RData format</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, counted for each hour. Study: Wang et al., <a href="https://studentlife.cs.dartmouth.edu/">StudentLife</a>, 2014.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+const cell = 13, gap = 2, left = 26;
+// on phone month names need more room
+const small = window.matchMedia("(max-width: 40rem)");
+let up = small.matches ? 38 : 18;
+const grid = document.getElementById("grid");
+const bars = document.getElementById("bars");
+const personList = document.getElementById("person");
+const dayList = document.getElementById("date");
+const people = watchman.people, days = watchman.days;
+let view = "holes", picked = { person: 45, day: "2013-04-04" };
+
+const views = {
+  holes: {
+    steps: [["complete", "--good"], ["up to 1 hour", "--bad-1"], ["1 to 4 hours", "--bad-2"], ["4 to 12 hours", "--bad-3"], ["more than 12 hours", "--bad-4"]],
+    step: phone => phone[0] === 0 ? 0 : phone[0] <= 60 ? 1 : phone[0] <= 240 ? 2 : phone[0] <= 720 ? 3 : 4,
+  },
+  extra: {
+    steps: [["less than 1 of 100 rows", "--good"], ["1 to 10 of 100", "--bad-1"], ["10 to 40 of 100", "--bad-2"], ["40 to 70 of 100", "--bad-3"], ["more than 70 of 100", "--bad-4"]],
+    step: phone => { const part = share(phone); return part < 0.01 ? 0 : part < 0.1 ? 1 : part < 0.4 ? 2 : part < 0.7 ? 3 : 4; },
+  },
+};
+
+const sum = list => list.reduce((all, one) => all + one, 0);
+const share = phone => sum(phone[2]) / (sum(phone[1]) + sum(phone[2]));
+const phoneOn = (person, day) => watchman.phones[person][day];
+const big = number => number.toLocaleString("en-IE");
+const longDay = day => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const shortDay = day => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const weekDay = day => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+const clock = hour => String(hour).padStart(2, "0") + ":00";
+const time = minutes => {
+  if (minutes < 60) return minutes + " minutes";
+  const hours = Math.round(minutes / 6) / 10;
+  return hours + (hours === 1 ? " hour" : " hours");
+};
+
+function drawGrid() {
+  const width = left + days.length * cell, height = up + people.length * cell;
+  grid.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  let picture = "";
+  days.forEach((day, column) => {
+    if (day.endsWith("-01") || day.endsWith("-15")) picture += `<text class="month" x="${left + column * cell}" y="${up - 9}">${shortDay(day)}</text>`;
+  });
+  people.forEach((person, row) => {
+    const y = up + row * cell;
+    picture += `<text class="${person === picked.person ? "on" : ""}" x="${left - 6}" y="${y + 9}" text-anchor="end">${person}</text>`;
+    days.forEach((day, column) => {
+      const phone = phoneOn(person, day), x = left + column * cell, size = cell - gap;
+      if (!phone) { picture += `<rect class="empty" x="${x + 0.5}" y="${y + 0.5}" width="${size - 1}" height="${size - 1}" rx="1.5"/>`; return; }
+      const color = views[view].steps[views[view].step(phone)][1];
+      picture += `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="1.5" fill="var(${color})"/>`;
+    });
+  });
+  const column = days.indexOf(picked.day), row = people.indexOf(picked.person);
+  picture += `<rect class="near" id="near" width="${cell}" height="${cell}" x="-99" y="-99" rx="2"/>`;
+  picture += `<rect class="picked" x="${left + column * cell - 2}" y="${up + row * cell - 2}" width="${cell + 2}" height="${cell + 2}" rx="3"/>`;
+  grid.innerHTML = picture;
+  document.getElementById("key").innerHTML = views[view].steps.map(([name, color]) => `<li><i style="background:var(${color})"></i>${name}</li>`).join("")
+    + `<li><i style="box-shadow:inset 0 0 0 1px #c3cad0"></i>no data</li>`;
+}
+
+function findCell(event) {
+  const box = grid.getBoundingClientRect(), scale = grid.viewBox.baseVal.width / box.width;
+  const column = Math.floor(((event.clientX - box.left) * scale - left) / cell);
+  const row = Math.floor(((event.clientY - box.top) * scale - up) / cell);
+  if (column < 0 || row < 0 || column >= days.length || row >= people.length) return null;
+  return { person: people[row], day: days[column], column, row };
+}
+
+function shortWords(person, day) {
+  const phone = phoneOn(person, day), start = `Person ${person}, ${shortDay(day)}: `;
+  if (!phone) return start + "no data";
+  if (view === "holes") return start + (phone[0] === 0 ? "complete" : time(phone[0]) + " missing");
+  return start + `${big(sum(phone[2]))} of ${big(sum(phone[1]) + sum(phone[2]))} rows stopped`;
+}
+
+function tellStory(phone) {
+  const kept = sum(phone[1]), stopped = sum(phone[2]), all = phone[1].map((rows, hour) => rows + phone[2][hour]);
+  const most = Math.max(...all), words = [];
+  if (phone[0] === 0 && stopped / (kept + stopped) < 0.01) words.push(`A good day. ${big(kept)} rows came, and there is no hole.`);
+  if (phone[0] > 0) words.push(`The phone was silent for ${time(phone[0])}.`);
+  if (stopped / (kept + stopped) >= 0.01) {
+    words.push(`At ${clock(all.indexOf(most))} came ${big(most)} rows in one hour, but about 345 are normal.`);
+    words.push(`The Watchman kept ${big(kept)} rows of this day and stopped ${big(stopped)}.`);
+  } else if (phone[0] > 0) {
+    words.push(`${big(kept)} rows came. A full day has about 8,000.`);
+  }
+  return words.join(" ");
+}
+
+function drawDay() {
+  const phone = phoneOn(picked.person, picked.day);
+  document.getElementById("day-title").textContent = `Person ${picked.person}, ${longDay(picked.day)}`;
+  const numbers = document.getElementById("numbers");
+  if (!phone) {
+    document.getElementById("story").textContent = "No rows came from this phone on this day.";
+    bars.innerHTML = ""; bars.style.display = "none"; numbers.innerHTML = ""; return;
+  }
+  bars.style.display = "";
+  document.getElementById("story").textContent = tellStory(phone);
+
+  const x0 = 44, width = 436, bottom = 222, tall = 206, one = width / 24;
+  const most = Math.max(420, ...phone[1].map((rows, hour) => rows + phone[2][hour]));
+  const high = rows => rows / most * tall;
+  let picture = "";
+  phone[1].forEach((kept, hour) => {
+    if (kept + phone[2][hour] === 0) picture += `<rect x="${x0 + hour * one}" y="${bottom - tall}" width="${one}" height="${tall}" fill="#f7e4da"/>`;
+  });
+  [Math.floor(most / 1000) * 1000].forEach(rows => {
+    if (rows > 0) picture += `<line x1="${x0}" x2="480" y1="${bottom - high(rows)}" y2="${bottom - high(rows)}" stroke="#e3e7ea"/><text x="${x0 - 7}" y="${bottom - high(rows) + 4}" text-anchor="end">${big(rows)}</text>`;
+  });
+  phone[1].forEach((kept, hour) => {
+    const stopped = phone[2][hour], x = x0 + hour * one + 1.5, w = one - 3, keptHigh = high(kept), stoppedHigh = high(stopped);
+    if (kept) picture += `<rect x="${x}" y="${bottom - keptHigh}" width="${w}" height="${keptHigh}" fill="var(--kept)"/>`;
+    if (stopped) picture += `<rect x="${x}" y="${bottom - keptHigh - stoppedHigh - (kept ? 1.5 : 0)}" width="${w}" height="${Math.max(stoppedHigh, 1)}" fill="var(--stopped)"/>`;
+  });
+  const normal = bottom - high(345);
+  picture += `<line x1="${x0}" x2="480" y1="${normal}" y2="${normal}" stroke="#14181c" stroke-dasharray="2 4"/><text x="${x0 - 7}" y="${normal + 4}" text-anchor="end">345</text>`;
+  picture += `<line x1="${x0}" x2="480" y1="${bottom}" y2="${bottom}" stroke="#14181c"/>`;
+  [0, 6, 12, 18, 24].forEach(hour => { picture += `<text x="${x0 + hour * one}" y="242" text-anchor="${hour === 0 ? "start" : hour === 24 ? "end" : "middle"}">${clock(hour)}</text>`; });
+  phone[1].forEach((kept, hour) => { picture += `<rect class="hot" data-hour="${hour}" x="${x0 + hour * one}" y="${bottom - tall}" width="${one}" height="${tall}"/>`; });
+  bars.innerHTML = picture;
+  numbers.innerHTML = phone[1].map((kept, hour) => `<tr><th scope="row">${clock(hour)}</th><td>${big(kept)}</td><td>${big(phone[2][hour])}</td></tr>`).join("");
+  document.getElementById("hour").textContent = "";
+}
+
+function choose(person, day) {
+  picked = { person, day };
+  personList.value = person; dayList.value = day;
+  drawGrid(); drawDay();
+}
+
+personList.innerHTML = people.map(person => `<option value="${person}">Person ${person}</option>`).join("");
+dayList.innerHTML = days.map(day => `<option value="${day}">${weekDay(day)}</option>`).join("");
+personList.addEventListener("change", () => choose(Number(personList.value), picked.day));
+dayList.addEventListener("change", () => choose(picked.person, dayList.value));
+
+grid.addEventListener("click", event => { const place = findCell(event); if (place) choose(place.person, place.day); });
+grid.addEventListener("pointermove", event => {
+  const place = findCell(event), near = document.getElementById("near");
+  near.setAttribute("x", place ? left + place.column * cell - 1 : -99);
+  near.setAttribute("y", place ? up + place.row * cell - 1 : -99);
+  document.getElementById("pointed").textContent = place ? shortWords(place.person, place.day) : "";
+});
+grid.addEventListener("pointerleave", () => { document.getElementById("near").setAttribute("x", -99); document.getElementById("pointed").textContent = ""; });
+
+function showHour(event) {
+  const hour = event.target.dataset && event.target.dataset.hour;
+  if (hour === undefined) return;
+  const phone = phoneOn(picked.person, picked.day);
+  document.getElementById("hour").textContent = `${clock(hour)} to ${clock(Number(hour) + 1)}: ${big(phone[1][hour])} kept, ${big(phone[2][hour])} stopped`;
+}
+bars.addEventListener("pointermove", showHour);
+bars.addEventListener("click", showHour);
+bars.addEventListener("pointerleave", () => { document.getElementById("hour").textContent = ""; });
+
+function setView(name) {
+  view = name;
+  document.querySelectorAll("[data-view]").forEach(other => other.setAttribute("aria-pressed", String(other.dataset.view === name)));
+}
+document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click", () => { setView(button.dataset.view); drawGrid(); }));
+document.querySelectorAll(".tips button").forEach(button => button.addEventListener("click", () => choose(Number(button.dataset.person), button.dataset.day)));
+
+const mistakeNames = {
+  copy: "Same rows came two times", hole: "Hours are missing", late: "Rows came days later",
+  wrong_clock: "The date is wrong", impossible_value: "The activity does not exist", unknown_person: "Nobody in the study has this number",
+  second_app: "The app ran two to four times", backwards: "The end is before the start",
+  clock_few_hours: "The clock is wrong by a few hours", stuck: "The sensor says the same for hours",
+};
+document.getElementById("exam").innerHTML = watchman.exam.map(([kind, found, hidden]) =>
+  `<tr><th scope="row">${mistakeNames[kind]}</th><td><span class="boxes" aria-hidden="true">${Array.from({ length: hidden }, (_, box) => `<i class="${box < found ? "" : "no"}"></i>`).join("")}</span></td><td>${found} of ${hidden}</td></tr>`).join("");
+document.getElementById("found").textContent = `It found ${sum(watchman.exam.map(line => line[1]))} of ${sum(watchman.exam.map(line => line[2]))}.`;
+
+small.addEventListener("change", () => { up = small.matches ? 38 : 18; drawGrid(); });
+choose(picked.person, picked.day);
+</script>
+</body>
+</html>

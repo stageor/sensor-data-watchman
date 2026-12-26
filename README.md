@@ -4,7 +4,7 @@
 
 Phones that collect sensor data for a health study go silent, send the same rows twice, or write the wrong time. If nobody notices, a model learns from wrong data. This project loads the data day by day, checks it, and stops the bad rows before anybody uses them.
 
-**This project is still being built.** Loading, checking and Airflow work. A live page comes next.
+**Look at it: [stageor.github.io/sensor-data-watchman](https://stageor.github.io/sensor-data-watchman/)**. Every small square is one phone on one day. Choose one and see what the Watchman kept and what it stopped.
 
 ## Result
 
@@ -28,6 +28,21 @@ The final exam has 200 hidden mistakes in new data that the checks had never see
 
 The last two kinds are new in the exam, and there is no check for them. On the practice data the score is 200 of 200, but I knew those mistakes while I wrote the checks. The exam is the honest number.
 
+## What it found in the real data
+
+| | |
+|---|---|
+| Rows that came | 22,842,191 |
+| Rows that people can use | 21,017,360 |
+| Rejected: too many rows in a short time | 1,701,181 |
+| Rejected: exact copies | 123,650 |
+| Days of all people | 2,866 |
+| Days with a hole longer than 30 minutes | 774 |
+
+One phone out of 49 is behind 79 of 100 rejected rows. Other phones record for one minute and then rest for three. The phone of person 59 recorded almost without a rest. These rows are not wrong, but this one person would count about four times.
+
+Nobody knows the right answers for the real data. How good the checks are, only the exam can say.
+
 ## What it can not do
 
 - **Stuck sensor.** If the sensor says "running" for five hours, every row looks normal. These rows go into the clean table.
@@ -50,7 +65,7 @@ Location and health answers are not used. The data itself is not in this reposit
 
 It already has real problems inside. On 4 April 2013, the phone of person 45 sent nothing for two hours and then 4,765 rows in one hour. A normal hour has about 345.
 
-## How it works so far
+## How it works
 
 1. `get_data.py` checks that the download is complete and takes out the four sensors.
 2. `make_day_files.py` makes one folder for each day, because real data also comes day by day.
@@ -97,6 +112,14 @@ cd checks && dbt build --target exam && cd ..
 python score.py exam
 ```
 
+For the real data and the live page:
+
+```
+cd checks && dbt build --target real && cd ..
+python show_result.py real
+python make_page.py
+```
+
 To run the tests:
 
 ```
@@ -119,7 +142,7 @@ pip install certifi
 export SSL_CERT_FILE="$(python -m certifi)"
 ```
 
-The download is 230 MB. The day files and the database need about 2 GB more.
+The download is 230 MB. The day files and the databases need about 6 GB more.
 
 ## Where the data is from
 
