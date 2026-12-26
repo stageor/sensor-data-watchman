@@ -21,6 +21,15 @@ watchman:
       dbname: exam
       schema: checked
       threads: 4
+    test:
+      type: postgres
+      host: "{{ env_var('DATABASE_HOST', '127.0.0.1') }}"
+      port: "{{ env_var('DATABASE_PORT', '5434') | as_number }}"
+      user: watchman
+      password: not-needed
+      dbname: test
+      schema: checked
+      threads: 4
     real:
       type: postgres
       host: "{{ env_var('DATABASE_HOST', '127.0.0.1') }}"

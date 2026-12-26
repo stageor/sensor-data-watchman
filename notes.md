@@ -95,3 +95,10 @@
 - hole over midnight: 1 of 10 missed. 26 minutes before midnight and 69 after. my check looks at each day alone, so 26 minutes looked fine
 - i could fix this now, but i do not. checks that are changed after exam need new exam
 - lesson: practice says 100 of 100, exam says 75 of 100. difference is mistakes that i did not think of
+
+## 13. tests without real data
+
+- problem: github should test code after every push, but phone data is not on github
+- how i fixed it: tests make their own small day. eight people, each has one mistake, so i know right answer for each
+- github starts empty database, loads this day, runs dbt and then 11 tests. nothing from my laptop is needed
+- one test is only for person 1, who has no mistake. check that marks everything would find all mistakes too, but it would be useless

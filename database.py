@@ -2,11 +2,12 @@ import os
 
 import psycopg
 
-# real data, practice and exam live in separate databases with same tables
+# real data, practice, exam and tests live in separate databases with same tables
 database_names = {
     "real": "watchman",
     "practice": "practice",
     "exam": "exam",
+    "test": "test",
 }
 
 

@@ -1,5 +1,7 @@
 # Sensor Data Watchman
 
+[![test](https://github.com/stageor/sensor-data-watchman/actions/workflows/test.yml/badge.svg)](https://github.com/stageor/sensor-data-watchman/actions/workflows/test.yml)
+
 Phones that collect sensor data for a health study go silent, send the same rows twice, or write the wrong time. If nobody notices, a model learns from wrong data. This project loads the data day by day, checks it, and stops the bad rows before anybody uses them.
 
 **This project is still being built.** Loading, checking and Airflow work. A live page comes next.
@@ -61,6 +63,8 @@ It already has real problems inside. On 4 April 2013, the phone of person 45 sen
 9. `score.py` compares the found mistakes with the answers.
 10. Airflow does all of this day by day. Each run asks if the files came, loads them, runs the checks, and writes a short report. When no files come, the run is red and nothing is loaded.
 
+11. After every push, GitHub starts a fresh database, makes a small day of phone data with one mistake for each person, and runs 11 tests.
+
 What broke while I was building it, and how I fixed it, is in [notes.md](notes.md).
 
 ## Run it
@@ -91,6 +95,12 @@ python hide_exam.py
 python load_all_days.py exam
 cd checks && dbt build --target exam && cd ..
 python score.py exam
+```
+
+To run the tests:
+
+```
+pytest -v
 ```
 
 To let Airflow do the practice days by itself, start with an empty practice database:

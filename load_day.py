@@ -10,6 +10,7 @@ days_folders = {
     "real": Path("data/days"),
     "practice": Path("data/practice/days"),
     "exam": Path("data/exam/days"),
+    "test": Path("data/test/days"),
 }
 
 
