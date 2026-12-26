@@ -1,0 +1,37 @@
+# github runs this after every push
+name: test
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      database:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: watchman
+          POSTGRES_DB: watchman
+          # no password, this database lives only few minutes
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U watchman -d watchman"
+          --health-interval 2s
+          --health-retries 30
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest -v
