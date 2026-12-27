@@ -4,7 +4,32 @@
 
 Phones that collect sensor data for a health study go silent, send the same rows twice, or write the wrong time. If nobody notices, a model learns from wrong data. This project loads the data day by day, checks it, and stops the bad rows before anybody uses them.
 
-**Look at it: [stageor.github.io/sensor-data-watchman](https://stageor.github.io/sensor-data-watchman/)**. Every small square is one phone on one day. Choose one and see what the Watchman kept and what it stopped.
+**[Look at it](https://stageor.github.io/sensor-data-watchman/)** | **[Result](#result)** | **[How it works](#how-it-works)** | **[What broke and how I fixed it](notes.md)**
+
+<a href="https://stageor.github.io/sensor-data-watchman/"><img src="docs/picture.png" width="760" alt="Every square is one phone on one day. Dark squares have many missing hours. Person 45 was silent for two hours and then sent 4,765 rows in one hour"></a>
+
+*Every small square is one phone on one day. The darker it is, the more hours are missing. On the page you can choose a square and see what the Watchman kept and what it stopped.*
+
+## In short
+
+| What | Result |
+|---|---|
+| **Final exam** | found 149 of 200 hidden mistakes, in data the checks had never seen |
+| **Real data checked** | 22,842,191 rows from 49 phones |
+| **Rows stopped, with the reason** | 1,824,831 |
+| **One surprise** | one phone out of 49 is behind 79 of 100 rejected rows |
+
+### Built with
+
+| Tool | What it does here |
+|---|---|
+| Python | loads the files day by day |
+| PostgreSQL | the database with clean and rejected rows |
+| SQL | the checks |
+| dbt | runs the checks in the right order and tests the tables |
+| Airflow | starts everything for each new day |
+| Docker | starts the database and Airflow |
+| GitHub Actions | runs 11 tests on a fresh database after every push |
 
 ## Result
 
@@ -43,6 +68,45 @@ One phone out of 49 is behind 79 of 100 rejected rows. Other phones record for o
 
 Nobody knows the right answers for the real data. How good the checks are, only the exam can say.
 
+## How it works
+
+```mermaid
+flowchart LR
+    A[Files of one day] --> B[load_day.py]
+    B --> C[(PostgreSQL)]
+    C --> D[Checks in dbt]
+    D --> E[Clean rows]
+    D --> F[Rejected rows, with the reason]
+    D --> G[Holes, where rows are missing]
+```
+
+<details>
+<summary><b>All steps, one by one</b></summary>
+
+1. `get_data.py` checks that the download is complete and takes out the four sensors.
+2. `make_day_files.py` makes one folder for each day, because real data also comes day by day.
+3. `load_day.py` puts one day into PostgreSQL. Running it again does not make copies, and if something goes wrong, nothing is saved.
+4. `load_all_days.py` does this for all 67 days and counts the rows again at the end.
+5. `hide_mistakes.py` takes 630 clean days and hides 200 mistakes in them. The answers are in `answers/practice.csv`. `hide_exam.py` does the same for the final exam.
+6. The folder `checks` is a dbt project. It gives every row a column `problem`, which is empty when the row is good. Holes have their own table, because a missing row can not get a mark.
+7. At the end there are two tables: clean rows, and rejected rows with the reason. Nothing is deleted. `day_report` says for each person and day if the day is complete.
+8. dbt runs 9 tests on these tables, for example that every row that came is either clean or rejected.
+9. `score.py` compares the found mistakes with the answers.
+10. Airflow does all of this day by day. Each run asks if the files came, loads them, runs the checks, and writes a short report. When no files come, the run is red and nothing is loaded.
+11. After every push, GitHub starts a fresh database, makes a small day of phone data with one mistake for each person, and runs 11 tests.
+
+</details>
+
+### Why it is built this way
+
+| Choice | Reason |
+|---|---|
+| One day at a time | Real data also comes day by day |
+| Loading a day again makes no copies | A run that stopped in the middle can simply start again |
+| Bad rows are kept in their own table | Nothing is deleted, so a person can look at every decision |
+| Holes have their own table | A missing row can not get a mark |
+| No files, red run | A day that is missing quietly is worse than an error |
+
 ## What it can not do
 
 - **Stuck sensor.** If the sensor says "running" for five hours, every row looks normal. These rows go into the clean table.
@@ -65,23 +129,6 @@ Location and health answers are not used. The data itself is not in this reposit
 
 It already has real problems inside. On 4 April 2013, the phone of person 45 sent nothing for two hours and then 4,765 rows in one hour. A normal hour has about 345.
 
-## How it works
-
-1. `get_data.py` checks that the download is complete and takes out the four sensors.
-2. `make_day_files.py` makes one folder for each day, because real data also comes day by day.
-3. `load_day.py` puts one day into PostgreSQL. Running it again does not make copies, and if something goes wrong, nothing is saved.
-4. `load_all_days.py` does this for all 67 days and counts the rows again at the end.
-5. `hide_mistakes.py` takes 630 clean days and hides 200 mistakes in them. The answers are in `answers/practice.csv`. `hide_exam.py` does the same for the final exam.
-6. The folder `checks` is a dbt project. It gives every row a column `problem`, which is empty when the row is good. Holes have their own table, because a missing row can not get a mark.
-7. At the end there are two tables: clean rows, and rejected rows with the reason. Nothing is deleted. `day_report` says for each person and day if the day is complete.
-8. dbt runs 9 tests on these tables, for example that every row that came is either clean or rejected.
-9. `score.py` compares the found mistakes with the answers.
-10. Airflow does all of this day by day. Each run asks if the files came, loads them, runs the checks, and writes a short report. When no files come, the run is red and nothing is loaded.
-
-11. After every push, GitHub starts a fresh database, makes a small day of phone data with one mistake for each person, and runs 11 tests.
-
-What broke while I was building it, and how I fixed it, is in [notes.md](notes.md).
-
 ## Run it
 
 You need [Docker](https://www.docker.com/products/docker-desktop/) and Python 3.14.
@@ -102,6 +149,9 @@ cd checks && dbt build && cd ..
 python show_result.py
 python score.py
 ```
+
+<details>
+<summary><b>Run the final exam, the real data, the tests and Airflow</b></summary>
 
 For the final exam:
 
@@ -143,6 +193,8 @@ export SSL_CERT_FILE="$(python -m certifi)"
 ```
 
 The download is 230 MB. The day files and the databases need about 6 GB more.
+
+</details>
 
 ## Where the data is from
 
