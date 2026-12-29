@@ -31,6 +31,16 @@ Phones that collect sensor data for a health study go silent, send the same rows
 | Docker | starts the database and Airflow |
 | GitHub Actions | runs 11 tests on a fresh database after every push |
 
+## The problem in plain words
+
+In a health study, people carry a phone for weeks. The phone writes down many times each hour if the person is still, walking or running. Later, somebody uses this data to answer questions such as "do people who move more sleep better?"
+
+But phones are not careful workers. The battery dies and hours are missing. The app sends the same rows again. The clock shows the wrong date. None of this gives an error. The table just looks a little fuller or a little emptier than it should, and the answer at the end is wrong.
+
+One real example from this data: on 4 April 2013, the phone of person 45 was silent for two hours and then sent 4,765 rows in one hour. A normal hour has about 345. Somebody who only counts rows would think that this person had a very busy hour. In fact, 2,196 of these rows were exact copies.
+
+The Watchman stands between the phones and the people who use the data. Every row must pass it first. A good row goes on. A bad row goes to its own table with the reason next to it, so a person can look at every decision.
+
 ## Result
 
 The final exam has 200 hidden mistakes in new data that the checks had never seen: 508 days, from 44 people. It was saved on GitHub before the first run, and no check was changed after it. `answers/exam_result.txt` has the full output.
@@ -52,6 +62,12 @@ The final exam has 200 hidden mistakes in new data that the checks had never see
 669 of 4,166,486 rows were good and got a mark anyway.
 
 The last two kinds are new in the exam, and there is no check for them. On the practice data the score is 200 of 200, but I knew those mistakes while I wrote the checks. The exam is the honest number.
+
+### What these numbers mean
+
+- **149 of 200 is not a perfect score, and that is the point of the exam.** On the practice data the checks found everything, because I knew those mistakes. The exam shows what happens with mistakes that nobody thought of.
+- **Most of the missed mistakes are of two new kinds.** A sensor that is stuck and a clock that is wrong by a few hours both make rows that look normal one by one. There was no check for them, so 40 of the 51 missed mistakes come from there.
+- **Few good rows are stopped.** 669 of more than 4 million is about 2 in 10,000. A check that marks everything would find every mistake too, but nobody could use it.
 
 ## What it found in the real data
 
@@ -97,6 +113,20 @@ flowchart LR
 
 </details>
 
+### What each check looks at
+
+| Check | How it decides |
+|---|---|
+| Unknown person | the number is not in the list of people in the study |
+| Impossible value | the activity is not one of the four values that exist |
+| Wrong clock | the date is later than the file, or more than 7 days earlier |
+| Copy | same person, same second and same activity came before |
+| Too many rows | a phone normally writes about 23 rows in 4 minutes. With 46, only every second row stays |
+| Late | the row is good but came some days later. It stays in the clean table with a mark |
+| Hole | more than 30 minutes between two rows |
+
+The limits come from looking at the real data first. For example, the normal phone writes for one minute and rests for three, and this is why the check counts in blocks of 4 minutes.
+
 ### Why it is built this way
 
 | Choice | Reason |
@@ -106,6 +136,16 @@ flowchart LR
 | Bad rows are kept in their own table | Nothing is deleted, so a person can look at every decision |
 | Holes have their own table | A missing row can not get a mark |
 | No files, red run | A day that is missing quietly is worse than an error |
+
+## What I learned
+
+- **Look at the data first, build the checks after that.** I found the first copies and holes by opening one single day of one person.
+- **Broken data can not be used as a test.** If a check finds something, nobody knows if it is my hidden mistake or an old one. So I hid mistakes only in days that were clean before.
+- **A green test can also mean that the test does nothing.** I broke the tables on purpose in six ways, and each time at least one dbt test turned red. After that I trusted them.
+- **A missing thing is harder to find than a wrong thing.** Every check puts a mark on a row, but in a hole there is no row. It needed its own table.
+- **"Too many" is not the same as "wrong".** The rows of person 59 are real. But without the Watchman, this one person would count about four times in every average, and nobody would see why.
+
+The full story is in [notes.md](notes.md).
 
 ## What it can not do
 
