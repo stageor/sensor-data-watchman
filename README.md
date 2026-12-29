@@ -86,6 +86,14 @@ Nobody knows the right answers for the real data. How good the checks are, only 
 
 ## How it works
 
+Follow one day of data through the project.
+
+- **Morning: the files come.** All rows of one day are in one folder. First the program asks if the files are really there. If not, it stops with an error, because a quiet empty day would be worse.
+- **Loading.** The rows go into PostgreSQL in one step. If something goes wrong in the middle, nothing is saved. If the same day is loaded again, the old rows of this day go out first, so there are never two copies.
+- **Checking.** dbt runs the checks written in SQL. Every row gets one more column with its problem, and it stays empty when the row is good. Holes are searched for separately, by looking at the time between two rows.
+- **Sorting.** Good rows go to the clean table. Bad rows go to the rejected table, with the reason. A test counts that clean and rejected rows together are exactly the rows that came.
+- **Report.** At the end there is a short report for the day. Airflow starts all of this by itself for each new day.
+
 ```mermaid
 flowchart LR
     A[Files of one day] --> B[load_day.py]
@@ -137,6 +145,16 @@ The limits come from looking at the real data first. For example, the normal pho
 | Holes have their own table | A missing row can not get a mark |
 | No files, red run | A day that is missing quietly is worse than an error |
 
+## Where this could be used
+
+The checks here are for phones, but the problems are the same wherever a machine sends data by itself:
+
+- **Health studies.** This is the case of the project. A model for sleep or stress is only as good as the rows it learns from.
+- **Machines in a factory.** A sensor that is silent or repeats itself looks the same as a silent phone.
+- **Electricity meters, buses and weather stations.** They also send rows with a time, and a wrong clock or a double message can change a daily total.
+
+What would change is the list of values that are allowed and the normal number of rows. The way of working can stay the same.
+
 ## What I learned
 
 - **Look at the data first, build the checks after that.** I found the first copies and holes by opening one single day of one person.
@@ -153,6 +171,13 @@ The full story is in [notes.md](notes.md).
 - **Clock wrong by a few hours.** The Watchman saw a hole in all 20 cases, because the rows are missing at the right time. But it does not say that the clock is the reason.
 - **Right name for a second app.** In 9 of the 10 cases that count as missed, enough extra rows were stopped, but part of them got the name "copy". When two apps write the same thing in the same second, the rows look exactly the same.
 - **Holes over midnight.** The check looks at each day alone. One hole had 26 minutes before midnight, which is under the limit of 30, so this part was not seen.
+
+## What I would build next
+
+- A check for a stuck sensor. It must know how long a person can really do the same thing.
+- A check that looks at two days together, so a hole over midnight is seen as one hole.
+- Checks that work only on new rows. Now all tables are made new every day, and this gets slower with each day.
+- After these changes, a new exam. The old one can not be used again, because I know its answers now.
 
 ## The data
 
