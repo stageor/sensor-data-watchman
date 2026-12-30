@@ -10,6 +10,24 @@ Phones that collect sensor data for a health study go silent, send the same rows
 
 *Every small square is one phone on one day. The darker it is, the more hours are missing. On the page you can choose a square and see what the Watchman kept and what it stopped.*
 
+## Contents
+
+- [In short](#in-short)
+- [The problem in plain words](#the-problem-in-plain-words)
+- [Result](#result)
+- [What it found in the real data](#what-it-found-in-the-real-data)
+- [How it works](#how-it-works)
+- [Under the hood](#under-the-hood)
+- [What the tests check](#what-the-tests-check)
+- [Where this could be used](#where-this-could-be-used)
+- [What I learned](#what-i-learned)
+- [What it can not do](#what-it-can-not-do)
+- [What I would build next](#what-i-would-build-next)
+- [The data](#the-data)
+- [Run it](#run-it)
+- [Words used here](#words-used-here)
+- [Where the data is from](#where-the-data-is-from)
+
 ## In short
 
 | What | Result |
@@ -62,6 +80,37 @@ The final exam has 200 hidden mistakes in new data that the checks had never see
 669 of 4,166,486 rows were good and got a mark anyway.
 
 The last two kinds are new in the exam, and there is no check for them. On the practice data the score is 200 of 200, but I knew those mistakes while I wrote the checks. The exam is the honest number.
+
+### The same exam, counted in rows
+
+A mistake counts as found when at least 90 of 100 of its rows are found with the right name. Counting rows shows more:
+
+| Hidden mistake | Rows found | Rows hidden |
+|---|---|---|
+| copy | 3,299 | 3,299 |
+| hole | 19,364 | 19,518 |
+| late | 13,056 | 13,056 |
+| wrong_clock | 3,936 | 3,936 |
+| impossible_value | 1,903 | 1,903 |
+| unknown_person | 4,450 | 4,450 |
+| second_app | 22,803 | 27,102 |
+| backwards | 20 | 20 |
+| clock_few_hours | 208 | 17,585 |
+| stuck | 0 | 41,998 |
+
+Look at `second_app`. Only 10 of 20 mistakes count as found, but 22,803 of 27,102 rows were stopped with the right name. So the check works better than "10 of 20" sounds, and the strict rule makes the score lower. I keep the strict rule, because I wrote it before the exam.
+
+### How the exam was made harder than the practice
+
+| Mistake | In practice | In the exam |
+|---|---|---|
+| copy | twice on the same day | also some days later |
+| hole | inside one day | also over midnight |
+| late | up to 3 days | up to 7 days |
+| wrong clock | one month or one year ahead, or back in 1970 | also only one day or ten days ahead |
+| second app | one more app, one second later | up to three more apps, 5 to 100 seconds later |
+| clock wrong by a few hours | not there | new |
+| stuck sensor | not there | new |
 
 ### What these numbers mean
 
@@ -135,6 +184,68 @@ flowchart LR
 
 The limits come from looking at the real data first. For example, the normal phone writes for one minute and rests for three, and this is why the check counts in blocks of 4 minutes.
 
+### The same question in SQL
+
+The check for too many rows was the hardest one to write. When the app runs twice, the second one writes its rows some seconds later. So they are not exact copies, and the check for copies does not see them.
+
+The idea: a normal phone writes for one minute and then rests for three. This gives about 23 rows in 4 minutes. If there are 46, somebody writes twice.
+
+```sql
+-- normal is 23 rows. 46 rows mean two times too many, 69 rows mean three times
+greatest(round(rows_in_four_minutes / 23.0), 1)::integer as times_too_many
+...
+-- when it is two times too many, only every second row stays
+when (place_in_four_minutes - 1) % times_too_many != 0 then 'too_many_rows'
+```
+
+Nobody can say which of the two rows was first. So the Watchman does not keep the right rows, it keeps the right number of rows. This is enough, because this person does not count twice any more.
+
+## Under the hood
+
+### The way of a row through the database
+
+```mermaid
+flowchart TD
+    A[raw.activity: rows exactly as they came] --> B[activity_checked: every row gets a column problem]
+    S[study_people: list of people in the study] --> B
+    B -->|empty or late| C[activity_clean]
+    B -->|any other problem| D[activity_rejected]
+    B --> E[holes]
+    C --> F[day_report: one line for each person and day]
+    E --> F
+```
+
+- **The raw table is never changed by a check.** If a rule turns out to be wrong, I change the rule and run it again. Nothing is lost.
+- **Each kind of data has an own database:** real, practice, exam and test. They have the same tables, so the same code works for all of them and they can never mix.
+- **Three sensors have a start and an end** (phonelock, phonecharge, dark). They go through their own table, `phone_times_checked`, with one more check: the end must not be before the start.
+
+### One day in Airflow
+
+| Step | What it does | What happens if it fails |
+|---|---|---|
+| `files_came` | Looks if all four files of the day are there | The run turns red and nothing is loaded |
+| `load_files` | Puts the day into PostgreSQL | Nothing of this day is saved |
+| `check_rows` | Runs all checks and all dbt tests | The run turns red, and nobody gets a report that looks fine |
+| `report_day` | Writes how many rows were good, how many were stopped and who was silent | |
+
+Each step gets one more try after 10 seconds. Two days never run at the same time. 27 April 2013 is in the plan on purpose: no files come on this day, so this run must be red. A green run without data would be a lie.
+
+I also compared both ways. Airflow filled an empty database day by day for 31 days, and the result was the same as by hand: 5,099,204 clean rows and 33,320 rejected ones.
+
+### The numbers behind the checks
+
+They are in one place, `checks/dbt_project.yml`, so another study could change them without touching the SQL.
+
+| Number | Value | Where it comes from |
+|---|---|---|
+| `most_days_late` | 7 days | A phone has one week to send its rows. Older rows mean that the clock is wrong |
+| `normal_rows_in_four_minutes` | 23 rows | A normal phone in the practice days |
+| `longest_normal_silence_minutes` | 30 minutes | After 30 minutes the phone missed at least 7 recordings |
+
+### How a day becomes "clean" enough for the exam
+
+I could hide mistakes only in days that had none before. A day is clean when three things are true: all 24 hours have data, each hour has between 250 and 360 rows, and the phone never wrote two rows in the same second. 1,138 of the 2,866 days pass. 630 of them are for practice and 508 for the exam.
+
 ### Why it is built this way
 
 | Choice | Reason |
@@ -144,6 +255,22 @@ The limits come from looking at the real data first. For example, the normal pho
 | Bad rows are kept in their own table | Nothing is deleted, so a person can look at every decision |
 | Holes have their own table | A missing row can not get a mark |
 | No files, red run | A day that is missing quietly is worse than an error |
+
+## What the tests check
+
+There are two kinds of tests, and they look at different things.
+
+**9 dbt tests look at the data.** They run after every check, every day:
+
+| Test | What it says |
+|---|---|
+| `no_row_is_lost` | rows that came = clean rows + rejected rows |
+| `no_copy_in_clean_rows` | same person, second and activity is there only once |
+| `no_crowd_in_clean_rows` | after cleaning, no 4 minutes have far too many rows |
+| `end_is_after_start` | a phone can not be unlocked before it was locked |
+| 5 small ones | no empty person, only people from the study, only values that exist, only known reasons in both rejected tables |
+
+**11 Python tests look at the code.** GitHub starts an empty database and makes two small days with eight people. Seven of them have one mistake each. Person 1 has none, and this is the most useful one: a check that marks everything would find all mistakes too, but it would fail here. Two more tests load the same day twice, and load a broken file that must save nothing.
 
 ## Where this could be used
 
@@ -260,6 +387,43 @@ export SSL_CERT_FILE="$(python -m certifi)"
 The download is 230 MB. The day files and the databases need about 6 GB more.
 
 </details>
+
+<details>
+<summary><b>What each file does</b></summary>
+
+| File | What it does |
+|---|---|
+| `get_data.py` | Checks the download and takes out four sensors |
+| `make_day_files.py` | Cuts the data into one folder for each day |
+| `load_day.py`, `load_all_days.py` | Load one day, or all days, into PostgreSQL |
+| `tables.sql`, `database.py` | The raw tables and the four databases |
+| `checks/models/` | The checks in SQL, as a dbt project |
+| `checks/tests/` | Four of the dbt tests, the other five are in `checks/models/tests.yml` |
+| `checks/seeds/study_people.csv` | The people in the study |
+| `find_clean_days.py`, `clean_days.sql` | Find days that have no mistake |
+| `hide_mistakes.py`, `hide_exam.py` | Hide 200 mistakes for practice, and 200 for the exam |
+| `score.py` | Compares what was found with what was hidden |
+| `answers/` | Where each mistake is hidden, and the full result of the exam |
+| `dags/watchman.py`, `airflow_image/` | The daily job in Airflow |
+| `files_came.py`, `report_day.py` | First and last step of the daily job |
+| `look_at_day.py`, `show_result.py` | Show one day, or all results, in the terminal |
+| `make_page.py`, `docs/` | Build and hold the live page |
+| `test_watchman.py` | The 11 Python tests |
+| `notes.md` | What broke and how I fixed it, 14 stories |
+
+</details>
+
+## Words used here
+
+| Word | What it means |
+|---|---|
+| Pipeline | Steps that data goes through, one after the other |
+| dbt | A tool that runs SQL files in the right order and tests the result |
+| Airflow | A tool that starts jobs at the right time and shows if they worked |
+| DAG | The plan of a job in Airflow: which step comes after which |
+| Transaction | Several changes in a database that are saved together, or not at all |
+| Idempotent | Doing something twice has the same result as doing it once. Loading a day is like this |
+| Unix time | Seconds since 1 January 1970. This is how the phones write the time |
 
 ## Where the data is from
 
