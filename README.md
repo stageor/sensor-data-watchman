@@ -23,7 +23,7 @@ Phones that collect sensor data for a health study go silent, send the same rows
 | **Final exam** | found 149 of 200 hidden mistakes, in data the checks had never seen |
 | **Real data checked** | 22,842,191 rows from 49 phones |
 | **Rows stopped, with the reason** | 1,824,831 |
-| **One surprise** | one phone out of 49 is behind 79 of 100 rejected rows |
+| **One surprise** | one phone out of 49 caused 79% of the rejected rows |
 
 ### Built with
 
@@ -52,7 +52,7 @@ The Watchman stands between the phones and the people who use the data. Every ro
 Follow one day of data through the project.
 
 - **Morning: the files come.** All rows of one day are in one folder. First the program asks if the files are really there. If not, it stops with an error, because a quiet empty day would be worse.
-- **Loading.** The rows go into PostgreSQL in one step. If something goes wrong in the middle, nothing is saved. If the same day is loaded again, the old rows of this day go out first, so there are never two copies.
+- **Loading.** The rows go into PostgreSQL in one step. If something goes wrong in the middle, nothing is saved. If the same day is loaded again, the old rows of this day are removed first, so there are never two copies.
 - **Checking.** dbt runs the checks written in SQL. Every row gets one more column with its problem, and it stays empty when the row is good. Holes are searched for separately, by looking at the time between two rows.
 - **Sorting.** Good rows go to the clean table. Bad rows go to the rejected table, with the reason. A test counts that clean and rejected rows together are exactly the rows that came.
 - **Report.** At the end there is a short report for the day. Airflow starts all of this by itself for each new day.
@@ -75,7 +75,7 @@ flowchart LR
 3. `load_day.py` puts one day into PostgreSQL. Running it again does not make copies, and if something goes wrong, nothing is saved.
 4. `load_all_days.py` does this for all 67 days and counts the rows again at the end.
 5. `hide_mistakes.py` takes 630 clean days and hides 200 mistakes in them. The answers are in `answers/practice.csv`. `hide_exam.py` does the same for the final exam.
-6. The folder `checks` is a dbt project. It gives every row a column `problem`, which is empty when the row is good. Holes have their own table, because a missing row can not get a mark.
+6. The folder `checks` is a dbt project. It gives every row a column `problem`, which is empty when the row is good. Holes have their own table, because a missing row cannot get a mark.
 7. At the end there are two tables: clean rows, and rejected rows with the reason. Nothing is deleted. `day_report` says for each person and day if the day is complete.
 8. dbt runs 9 tests on these tables, for example that every row that came is either clean or rejected.
 9. `score.py` compares the found mistakes with the answers.
@@ -100,6 +100,9 @@ The limits come from looking at the real data first. For example, the normal pho
 
 ### The same question in SQL
 
+<details>
+<summary><b>The hardest check, with its SQL</b></summary>
+
 The check for too many rows was the hardest one to write. When the app runs twice, the second one writes its rows some seconds later. So they are not exact copies, and the check for copies does not see them.
 
 The idea: a normal phone writes for one minute and then rests for three. This gives about 23 rows in 4 minutes. If there are 46, somebody writes twice.
@@ -114,13 +117,15 @@ when (place_in_four_minutes - 1) % times_too_many != 0 then 'too_many_rows'
 
 Nobody can say which of the two rows was first. So the Watchman does not keep the right rows, it keeps the right number of rows. This is enough, because this person does not count twice any more.
 
+</details>
+
 ## Result
 
 The final exam has 200 hidden mistakes in new data that the checks had never seen: 508 days, from 44 people. It was saved on GitHub before the first run, and no check was changed after it. `answers/exam_result.txt` has the full output.
 
 | Hidden mistake | Found |
 |---|---|
-| copy: the same rows came two times | 20 of 20 |
+| copy: the same rows came twice | 20 of 20 |
 | hole: hours are missing | 19 of 20 |
 | late: rows came up to 7 days later | 20 of 20 |
 | wrong_clock: the date is wrong | 20 of 20 |
@@ -139,7 +144,7 @@ The last two kinds are new in the exam, and there is no check for them. On the p
 <details>
 <summary><b>The same exam, counted in rows</b></summary>
 
-A mistake counts as found when at least 90 of 100 of its rows are found with the right name. Counting rows shows more:
+A mistake counts as found when at least 90% of its rows are found with the right name. Counting rows shows more:
 
 | Hidden mistake | Rows found | Rows hidden |
 |---|---|---|
@@ -190,7 +195,7 @@ Look at `second_app`. Only 10 of 20 mistakes count as found, but 22,803 of 27,10
 | Days of all people | 2,866 |
 | Days with a hole longer than 30 minutes | 774 |
 
-One phone out of 49 is behind 79 of 100 rejected rows. Other phones record for one minute and then rest for three. The phone of person 59 recorded almost without a rest. These rows are not wrong, but this one person would count about four times.
+One phone out of 49 caused 79% of the rejected rows. Other phones record for one minute and then rest for three. The phone of person 59 recorded almost without a rest. These rows are not wrong, but this one person would count about four times.
 
 Nobody knows the right answers for the real data. How good the checks are, only the exam can say.
 
@@ -201,13 +206,13 @@ Nobody knows the right answers for the real data. How good the checks are, only 
 | One day at a time | Real data also comes day by day |
 | Loading a day again makes no copies | A run that stopped in the middle can simply start again |
 | Bad rows are kept in their own table | Nothing is deleted, so a person can look at every decision |
-| Holes have their own table | A missing row can not get a mark |
+| Holes have their own table | A missing row cannot get a mark |
 | No files, red run | A day that is missing quietly is worse than an error |
 
 ## What I learned
 
 - **Look at the data first, build the checks after that.** I found the first copies and holes by opening one single day of one person.
-- **Broken data can not be used as a test.** If a check finds something, nobody knows if it is my hidden mistake or an old one. So I hid mistakes only in days that were clean before.
+- **Broken data cannot be used as a test.** If a check finds something, nobody knows if it is my hidden mistake or an old one. So I hid mistakes only in days that were clean before.
 - **A green test can also mean that the test does nothing.** I broke the tables on purpose in six ways, and each time at least one dbt test turned red. After that I trusted them.
 - **A missing thing is harder to find than a wrong thing.** Every check puts a mark on a row, but in a hole there is no row. It needed its own table.
 - **"Too many" is not the same as "wrong".** The rows of person 59 are real. But without the Watchman, this one person would count about four times in every average, and nobody would see why.
@@ -225,8 +230,8 @@ The full story is in [notes.md](notes.md).
 
 - A check for a stuck sensor. It must know how long a person can really do the same thing.
 - A check that looks at two days together, so a hole over midnight is seen as one hole.
-- Checks that work only on new rows. Now all tables are made new every day, and this gets slower with each day.
-- After these changes, a new exam. The old one can not be used again, because I know its answers now.
+- Checks that work only on new rows. Today all tables are rebuilt every day, and this gets slower as the data grows.
+- After these changes, a new exam. The old one cannot be used again, because I know its answers now.
 
 ## Where this could be used
 
@@ -347,7 +352,7 @@ flowchart TD
 ```
 
 - **The raw table is never changed by a check.** If a rule turns out to be wrong, I change the rule and run it again. Nothing is lost.
-- **Each kind of data has an own database:** real, practice, exam and test. They have the same tables, so the same code works for all of them and they can never mix.
+- **Each kind of data has its own database:** real, practice, exam and test. They have the same tables, so the same code works for all of them and they can never mix.
 - **Three sensors have a start and an end** (phonelock, phonecharge, dark). They go through their own table, `phone_times_checked`, with one more check: the end must not be before the start.
 
 </details>
@@ -390,6 +395,9 @@ I could hide mistakes only in days that had none before. A day is clean when thr
 
 ## What the tests check
 
+<details>
+<summary><b>See the tests</b></summary>
+
 There are two kinds of tests, and they look at different things.
 
 **9 dbt tests look at the data.** They run after every check, every day:
@@ -399,10 +407,12 @@ There are two kinds of tests, and they look at different things.
 | `no_row_is_lost` | rows that came = clean rows + rejected rows |
 | `no_copy_in_clean_rows` | same person, second and activity is there only once |
 | `no_crowd_in_clean_rows` | after cleaning, no 4 minutes have far too many rows |
-| `end_is_after_start` | a phone can not be unlocked before it was locked |
+| `end_is_after_start` | a phone cannot be unlocked before it was locked |
 | 5 small ones | no empty person, only people from the study, only values that exist, only known reasons in both rejected tables |
 
 **11 Python tests look at the code.** GitHub starts an empty database and makes two small days with eight people. Seven of them have one mistake each. Person 1 has none, and this is the most useful one: a check that marks everything would find all mistakes too, but it would fail here. Two more tests load the same day twice, and load a broken file that must save nothing.
+
+</details>
 
 ## The data
 
